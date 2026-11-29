@@ -1,5 +1,13 @@
 # Catatan perubahan
 
+## Putaran 8
+
+- Tautan footer setinggi 44px agar mudah ditekan.
+- Tombol suara tidak lagi menimpa tombol baca di jendela desktop yang pendek.
+- Dialog galeri hanya memakai `aria-labelledby` saat keterangannya ada.
+- Tautan navigasi dan pintasan disatukan di `src/content/navigation.js`.
+- Pengujian baru: tombol lompat tidak bertabrakan, setiap tautan punya bagian tujuan.
+
 ## Putaran 7
 
 - Peta perjalanan memakai judul, catatan, dan status dari daftar bab.
