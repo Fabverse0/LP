@@ -190,6 +190,9 @@ p {
 }
 
 .footer-nav a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   text-decoration: none;
   transition: color 180ms ease;
 }
@@ -970,7 +973,6 @@ p {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
   grid-column: 9 / 13;
   align-items: flex-end;
   text-align: right;
@@ -1441,7 +1443,6 @@ p {
   .footer-nav {
     grid-column: 3 / -1;
     grid-row: 2;
-    gap: 9px;
     align-items: flex-start;
     text-align: left;
   }

@@ -14,6 +14,7 @@ import ChapterIndex from "./components/ChapterIndex.jsx";
 import SunEclipse from "./components/SunEclipse.jsx";
 import Storyboard from "./components/Storyboard.jsx";
 import SiteHeader from "./components/SiteHeader.jsx";
+import { jumpKeys, navLinks, shortcuts } from "./content/navigation.js";
 import ScrollProgress from "./components/ScrollProgress.jsx";
 import BackToTop from "./components/BackToTop.jsx";
 import Newsletter from "./components/Newsletter.jsx";
@@ -28,29 +29,6 @@ import {
 } from "./content/chapters.js";
 
 const artwork = "/images/kage-ronin-4k.webp";
-
-const shortcuts = [
-  { keys: ["R"], label: "Baca bab terakhir" },
-  { keys: ["1"], label: "Suasana senja" },
-  { keys: ["2"], label: "Suasana sisa bara" },
-  { keys: ["3"], label: "Suasana malam" },
-  { keys: ["H"], label: "Ke awal halaman" },
-  { keys: ["K"], label: "Ke bagian Kisah" },
-  { keys: ["B"], label: "Ke daftar bab" },
-  { keys: ["T"], label: "Ke bagian Tokoh" },
-  { keys: ["D"], label: "Ke bagian Dunia" },
-  { keys: ["G"], label: "Ke galeri Bingkai" },
-  { keys: ["←", "→"], label: "Bab sebelumnya / berikutnya di pembaca" },
-  { keys: ["?"], label: "Tampilkan pintasan ini" },
-];
-
-const navLinks = [
-  { href: "#story", label: "Kisah" },
-  { href: "#chapters", label: "Bab" },
-  { href: "#characters", label: "Tokoh" },
-  { href: "#world", label: "Dunia" },
-  { href: "#gallery", label: "Bingkai" },
-];
 
 const hours = [
   {
@@ -149,15 +127,6 @@ function usePersistentHour() {
   return [activeHour, setActiveHour];
 }
 
-const JUMP_KEYS = {
-  h: "top",
-  k: "story",
-  b: "chapters",
-  t: "characters",
-  d: "world",
-  g: "gallery",
-};
-
 function isTypingTarget(target) {
   return (
     target instanceof HTMLElement &&
@@ -179,9 +148,9 @@ function usePageShortcuts({ onHour, onRead, disabled }) {
       } else if (event.key.toLowerCase() === "r") {
         event.preventDefault();
         onRead();
-      } else if (!event.shiftKey && JUMP_KEYS[event.key.toLowerCase()]) {
+      } else if (!event.shiftKey && jumpKeys[event.key.toLowerCase()]) {
         // Smooth or instant movement comes from the page's scroll-behavior rule.
-        document.getElementById(JUMP_KEYS[event.key.toLowerCase()])?.scrollIntoView();
+        document.getElementById(jumpKeys[event.key.toLowerCase()])?.scrollIntoView();
       }
     }
 

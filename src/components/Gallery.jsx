@@ -155,7 +155,7 @@ function Lightbox({ index, onNavigate, onClose, returnFocus }) {
     <dialog
       ref={dialog}
       className="gallery-lightbox"
-      aria-labelledby="gallery-lightbox-caption"
+      aria-labelledby={frame ? "gallery-lightbox-caption" : undefined}
       onKeyDown={onKeyDown}
       onClose={onClose}
       onCancel={(event) => {
