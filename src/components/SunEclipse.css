@@ -278,3 +278,12 @@
 .sun-eclipse__eyebrow span:last-child {
   font-size: var(--size-lead);
 }
+
+/* At night the sun is dark blue, so ink-coloured words would disappear into it. */
+.site-shell[data-hour="night"] .sun-eclipse__line {
+  color: var(--paper);
+}
+
+.site-shell[data-hour="night"] .sun-eclipse__line:nth-of-type(3) {
+  color: var(--pink-paper);
+}
