@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
+import { validateEmail } from "../content/email.js";
 import "./Newsletter.css";
 
 const STORAGE_KEY = "kage:subscribed";
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/;
 
 function readSubscription() {
   try {
@@ -31,13 +31,6 @@ function clearSubscription() {
   } catch {
     // Nothing stored, nothing to clear.
   }
-}
-
-function validate(value) {
-  const email = value.trim();
-  if (!email) return "Tulis alamat surelmu dulu.";
-  if (!EMAIL_PATTERN.test(email)) return "Alamat surel belum lengkap. Contoh: nama@domain.com";
-  return "";
 }
 
 function copyWithTextarea(text) {
@@ -126,6 +119,7 @@ export default function Newsletter() {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [wantsField, setWantsField] = useState(false);
   const input = useRef(null);
   const confirmation = useRef(null);
 
@@ -133,16 +127,23 @@ export default function Newsletter() {
     if (justSubscribed) confirmation.current?.focus();
   }, [justSubscribed]);
 
+  // After "Ganti alamat" the form comes back; focus it once it has rendered.
+  useEffect(() => {
+    if (!wantsField || subscription) return;
+    input.current?.focus();
+    setWantsField(false);
+  }, [wantsField, subscription]);
+
   function handleChange(event) {
     setEmail(event.target.value);
     // Only re-check live after the first attempt, so typing isn't interrupted by errors.
-    if (submitted) setError(validate(event.target.value));
+    if (submitted) setError(validateEmail(event.target.value));
   }
 
   function handleSubmit(event) {
     event.preventDefault();
     setSubmitted(true);
-    const message = validate(email);
+    const message = validateEmail(email);
     setError(message);
     if (message) {
       input.current?.focus();
@@ -159,7 +160,7 @@ export default function Newsletter() {
     setSubmitted(false);
     setError("");
     setEmail("");
-    window.requestAnimationFrame(() => input.current?.focus());
+    setWantsField(true);
   }
 
   const describedBy = ["newsletter-note", error && "newsletter-error"].filter(Boolean).join(" ");
