@@ -110,7 +110,8 @@
 
 .storyboard__panel--ember {
   --tint: var(--red-bright);
-  --ink: var(--night);
+  /* Paper, not ink: at night this field is dark blue. */
+  --ink: var(--paper);
 }
 
 .storyboard__num {
