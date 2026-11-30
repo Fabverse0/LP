@@ -1,5 +1,13 @@
 # Catatan perubahan
 
+## Putaran 9
+
+- Panel terakhir storyboard terbaca di semua suasana (dari 2,03:1 menjadi 9,09:1 di malam hari).
+- Judul gerhana memakai warna terang di suasana Malam agar tidak tenggelam di matahari biru.
+- Pengujian kontras untuk ketiga palet suasana.
+- Validasi email dipindah ke `src/content/email.js` beserta pengujiannya.
+- Fokus kolom email setelah "Ganti alamat" tidak lagi bergantung pada animation frame.
+
 ## Putaran 8
 
 - Tautan footer setinggi 44px agar mudah ditekan.
