@@ -119,12 +119,20 @@ export default function Newsletter() {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [wantsField, setWantsField] = useState(false);
   const input = useRef(null);
   const confirmation = useRef(null);
 
   useEffect(() => {
     if (justSubscribed) confirmation.current?.focus();
   }, [justSubscribed]);
+
+  // After "Ganti alamat" the form comes back; focus it once it has rendered.
+  useEffect(() => {
+    if (!wantsField || subscription) return;
+    input.current?.focus();
+    setWantsField(false);
+  }, [wantsField, subscription]);
 
   function handleChange(event) {
     setEmail(event.target.value);
@@ -152,7 +160,7 @@ export default function Newsletter() {
     setSubmitted(false);
     setError("");
     setEmail("");
-    window.requestAnimationFrame(() => input.current?.focus());
+    setWantsField(true);
   }
 
   const describedBy = ["newsletter-note", error && "newsletter-error"].filter(Boolean).join(" ");
