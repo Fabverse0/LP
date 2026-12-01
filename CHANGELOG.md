@@ -1,5 +1,14 @@
 # Catatan perubahan
 
+## Putaran 10
+
+- Varian artwork 1280px dan 1920px diturunkan dari sumber 4K (`scripts/resize-artwork.py`).
+- Hero, preload, thumbnail, pembaca, storyboard, dan potret tokoh memakai `srcset`.
+- Tiga layer hero berukuran 326 KB pada varian 1920px, dibanding 1.221 KB pada 4K. Layar
+  padat piksel tetap menerima 4K, jadi penghematan terasa di layar 1x.
+- Latar CSS memakai 1920px; galeri tetap 4K karena memperbesar potongan gambar.
+- Pengujian memastikan setiap path gambar punya berkasnya.
+
 ## Putaran 9
 
 - Panel terakhir storyboard terbaca di semua suasana (dari 2,03:1 menjadi 9,09:1 di malam hari).
