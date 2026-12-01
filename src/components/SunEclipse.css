@@ -287,3 +287,17 @@
 .site-shell[data-hour="night"] .sun-eclipse__line:nth-of-type(3) {
   color: var(--pink-paper);
 }
+
+/* Only where the hero already fetched the 1920px layers, so nothing is
+   downloaded twice: 1x screens small enough for that file. */
+@media (max-width: 1600px) and (max-height: 900px) and (max-resolution: 1dppx) {
+  .sun-eclipse__grass {
+    -webkit-mask-image: url("/images/kage-grass-layer-1920.webp");
+    mask-image: url("/images/kage-grass-layer-1920.webp");
+  }
+
+  .sun-eclipse__ronin {
+    -webkit-mask-image: url("/images/kage-ronin-layer-1920.webp");
+    mask-image: url("/images/kage-ronin-layer-1920.webp");
+  }
+}
