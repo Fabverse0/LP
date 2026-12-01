@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { artworkByPath } from "../content/artwork.js";
 import "./Storyboard.css";
 
 const PANELS = [
@@ -235,7 +236,7 @@ export default function Storyboard() {
                   <figure className="storyboard__art">
                     <img
                       className="storyboard__img"
-                      src={panel.image.src}
+                      {...artworkByPath(panel.image.src, "max(80vw, 190vh)")}
                       alt={panel.image.alt}
                       style={{ objectPosition: panel.image.position }}
                       width="3840"

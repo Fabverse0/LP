@@ -16,3 +16,9 @@ export function artworkImage(name, sizes) {
     src: full,
   };
 }
+
+/** Same as artworkImage, for data that stores the full-size path. */
+export function artworkByPath(path, sizes) {
+  const name = Object.keys(SOURCES).find((key) => SOURCES[key].full === path);
+  return name ? artworkImage(name, sizes) : { src: path };
+}

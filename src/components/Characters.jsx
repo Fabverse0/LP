@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
 import { characters } from "../content/world.js";
+import { artworkByPath } from "../content/artwork.js";
 import "./Characters.css";
 
 const KEY_STEPS = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
@@ -82,7 +83,7 @@ export default function Characters() {
                 <figure className="characters__portrait">
                   <img
                     className="characters__image"
-                    src={person.image.src}
+                    {...artworkByPath(person.image.src, "(max-width: 880px) 190vw, 1400px")}
                     alt={person.image.alt}
                     loading="lazy"
                     decoding="async"
