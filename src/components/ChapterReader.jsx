@@ -9,6 +9,7 @@ import {
   rememberLastChapter,
   saveScroll,
 } from "../content/chapters.js";
+import { artworkImage } from "../content/artwork.js";
 import "./ChapterReader.css";
 
 const ordinals = ["pertama", "kedua", "ketiga", "keempat", "kelima", "keenam", "ketujuh"];
@@ -61,7 +62,6 @@ function ArrowIcon({ direction }) {
 export default function ChapterReader({
   isOpen,
   onClose,
-  artwork,
   atmosphere,
   chapterId,
   onChapterChange,
@@ -298,7 +298,7 @@ export default function ChapterReader({
 
         <figure className="reader__cover">
           <img
-            src={artwork}
+            {...artworkImage("ronin", "(max-width: 680px) 180vw, 1120px")}
             width="3840"
             height="2160"
             alt="Ronin di tengah ladang, menghadap matahari di balik gunung."

@@ -1,9 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
+import { artworkImage } from "../content/artwork.js";
+
+// The hero overscans the viewport by 8% and is never shorter than 720px.
+const HERO_SIZES = "max(108vw, 192vh, 1382px)";
 
 const layers = [
-  { name: "landscape", src: "/images/kage-landscape-4k.webp" },
-  { name: "ronin", src: "/images/kage-ronin-layer.webp" },
-  { name: "grass", src: "/images/kage-grass-layer.webp" },
+  { name: "landscape", art: "landscape" },
+  { name: "ronin", art: "roninLayer" },
+  { name: "grass", art: "grassLayer" },
 ];
 
 export default function HeroScene() {
@@ -96,7 +100,7 @@ export default function HeroScene() {
           <img
             key={layer.name}
             className={`hero__layer hero__layer--${layer.name}`}
-            src={layer.src}
+            {...artworkImage(layer.art, HERO_SIZES)}
             alt=""
             width="3840"
             height="2160"
