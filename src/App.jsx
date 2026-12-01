@@ -14,6 +14,7 @@ import ChapterIndex from "./components/ChapterIndex.jsx";
 import SunEclipse from "./components/SunEclipse.jsx";
 import Storyboard from "./components/Storyboard.jsx";
 import SiteHeader from "./components/SiteHeader.jsx";
+import { artworkImage } from "./content/artwork.js";
 import { jumpKeys, navLinks, shortcuts } from "./content/navigation.js";
 import ScrollProgress from "./components/ScrollProgress.jsx";
 import BackToTop from "./components/BackToTop.jsx";
@@ -27,8 +28,6 @@ import {
   readingMinutes,
   readLastChapterId,
 } from "./content/chapters.js";
-
-const artwork = "/images/kage-ronin-4k.webp";
 
 const hours = [
   {
@@ -388,7 +387,7 @@ function App() {
               aria-label="Siluet ronin di antara rumput gelap, menghadap matahari merah."
               data-reveal
             >
-              <img loading="lazy" decoding="async" className="story__art-image" src={artwork} alt="" aria-hidden="true" />
+              <img loading="lazy" decoding="async" className="story__art-image" {...artworkImage("ronin", "(max-width: 680px) 770px, 1130px")} alt="" aria-hidden="true" />
             </div>
 
             <div className="story__narrative">
@@ -449,7 +448,7 @@ function App() {
                     <span className="hour-index__label">{hour.label}</span>
                     <img loading="lazy" decoding="async"
                       className="hour-index__preview"
-                      src={artwork}
+                      {...artworkImage("ronin", "112vw")}
                       alt=""
                       data-hour={hour.id}
                       aria-hidden="true"
@@ -461,7 +460,7 @@ function App() {
 
             <div className="hour__visual" data-reveal>
               <figure className={`hour-preview hour-preview--${activeHour}`}>
-                <img loading="lazy" decoding="async" className="hour-preview__image" src={artwork} alt="" aria-hidden="true" />
+                <img loading="lazy" decoding="async" className="hour-preview__image" {...artworkImage("ronin", "(max-width: 880px) 90vw, 70vw")} alt="" aria-hidden="true" />
                 <span className="hour-preview__caption">{selectedHour.label}</span>
               </figure>
               <p className="hour__credit">Satu artwork, tiga suasana warna.</p>
@@ -499,7 +498,7 @@ function App() {
           </span>
           <img loading="lazy" decoding="async"
             className="closing-band__still"
-            src={artwork}
+            src="/images/kage-ronin-1920.webp"
             alt="Cakrawala merah dan siluet ronin, dipotong lebih dekat."
             data-reveal
           />
@@ -517,7 +516,7 @@ function App() {
           </p>
           <img loading="lazy" decoding="async"
             className="site-footer__still"
-            src={artwork}
+            src="/images/kage-ronin-1920.webp"
             alt=""
             aria-hidden="true"
             data-reveal
@@ -557,7 +556,6 @@ function App() {
       <ChapterReader
         isOpen={readerOpen}
         onClose={() => setReaderOpen(false)}
-        artwork={artwork}
         atmosphere={selectedHour.label}
         chapterId={readerChapter}
         onChapterChange={setReaderChapter}
