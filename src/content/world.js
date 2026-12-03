@@ -132,6 +132,14 @@ export const glossary = [
       "Buah dingin yang sedikit penyok, diberikan tanpa kata. Imbalan pertama yang diterima Kage bukan dari seorang tuan.",
   },
   {
+    id: "gulungan",
+    term: "Gulungan",
+    kanji: "巻物",
+    romaji: "makimono",
+    meaning:
+      "Kertas panjang yang digulung, tempat perintah ditulis. Ishida membacanya tanpa menaikkan suara. Setelah digulung lagi, isinya tidak berubah.",
+  },
+  {
     id: "senja",
     term: "Senja",
     kanji: "黄昏",
