@@ -105,6 +105,7 @@ export function readLastChapterId() {
 }
 
 export function rememberLastChapter(id) {
+  if (getChapter(id)?.status !== "available") return;
   try {
     window.localStorage.setItem(LAST_CHAPTER_KEY, id);
   } catch {

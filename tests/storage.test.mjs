@@ -40,7 +40,9 @@ test("the last chapter is remembered and only open chapters count", () => {
   rememberLastChapter(SECOND);
   assert.equal(readLastChapterId(), SECOND);
   rememberLastChapter(UPCOMING);
-  assert.equal(readLastChapterId(), null);
+  assert.equal(readLastChapterId(), SECOND);
+  rememberLastChapter("missing");
+  assert.equal(readLastChapterId(), SECOND);
 });
 
 test("finished chapters are listed once", () => {
