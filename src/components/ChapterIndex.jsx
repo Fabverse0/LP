@@ -12,9 +12,8 @@ import {
   resetReading,
   readingMinutes,
 } from "../content/chapters.js";
+import { spelledCount } from "../content/numbers.js";
 import "./ChapterIndex.css";
-
-const countWords = ["nol", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh"];
 
 function pad(number) {
   return String(number).padStart(2, "0");
@@ -107,8 +106,7 @@ export default function ChapterIndex({ onOpen, readerOpen = false }) {
   const resumePercent = useResumePercent(lastChapter?.id, readerOpen);
   const [confirmingReset, pressReset] = useConfirmReset();
   const hasTrail = Boolean(lastChapter) || readIds.length > 0;
-  const openWord = String(countWords[availableChapters.length] ?? availableChapters.length);
-  const openCount = openWord[0].toUpperCase() + openWord.slice(1);
+  const openCount = spelledCount(availableChapters.length);
 
   return (
     <section className="chapter-index chapter" id="chapters" aria-labelledby="chapters-title">
