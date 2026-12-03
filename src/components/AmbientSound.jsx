@@ -256,7 +256,7 @@ export default function AmbientSound() {
       type="button"
       className={`ambient-sound${playing ? " ambient-sound--on" : ""}`}
       aria-pressed={playing}
-      aria-label={playing ? "Matikan suara" : "Nyalakan suara angin"}
+      aria-label="Suara angin"
       title={playing ? "Matikan suara" : "Nyalakan suara angin"}
       onClick={toggle}
     >

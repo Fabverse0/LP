@@ -71,6 +71,7 @@ export default function ChapterReader({
   const navigated = useRef(false);
   const progress = useRef(null);
   const saveTimer = useRef(0);
+  const pendingSave = useRef(null);
   const [copyNote, setCopyNote] = useState("");
   const frame = useRef(0);
   const [currentId, setCurrentId] = useState(() => resolveChapterId(chapterId));
@@ -114,6 +115,12 @@ export default function ChapterReader({
     if (isOpen) rememberLastChapter(currentId);
   }, [currentId, isOpen]);
 
+  function flushSave() {
+    window.clearTimeout(saveTimer.current);
+    pendingSave.current?.();
+    pendingSave.current = null;
+  }
+
   function updateProgress() {
     frame.current = 0;
     const element = dialog.current;
@@ -124,10 +131,8 @@ export default function ChapterReader({
     if (distance > 0 && ratio >= 0.92) markChapterRead(currentId);
     if (distance > 0) {
       window.clearTimeout(saveTimer.current);
-      saveTimer.current = window.setTimeout(
-        () => saveScroll(currentId, ratio >= 0.92 ? 0 : ratio),
-        300,
-      );
+      pendingSave.current = () => saveScroll(currentId, ratio >= 0.92 ? 0 : ratio);
+      saveTimer.current = window.setTimeout(flushSave, 300);
     }
   }
 
@@ -159,6 +164,9 @@ export default function ChapterReader({
       navigated.current = false;
     }
   }, [currentId, isOpen]);
+
+  // Leaving a chapter or closing the reader must not drop a save that is still waiting.
+  useEffect(() => flushSave, [currentId, isOpen]);
 
   useEffect(() => setCopyNote(""), [currentId, isOpen]);
 

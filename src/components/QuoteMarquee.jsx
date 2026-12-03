@@ -44,7 +44,6 @@ export default function QuoteMarquee({ speed = 48 }) {
       <button
         type="button"
         className="marquee__toggle"
-        aria-pressed={paused}
         onClick={() => setPaused((value) => !value)}
       >
         {paused ? "Putar pita" : "Jeda pita"}

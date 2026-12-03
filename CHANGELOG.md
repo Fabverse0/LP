@@ -1,5 +1,16 @@
 # Catatan perubahan
 
+## Putaran 12
+
+- Daftar bab menampilkan jumlah bab selesai dan perkiraan menit tersisa.
+- Progres baca hanya menerima bab yang sudah terbuka; ID dobel dan posisi gulir yang rusak diabaikan.
+- Posisi baca tidak hilang saat pindah bab atau menutup pembaca dengan cepat.
+- Menahan `?` tidak lagi membuat dialog pintasan berkedip.
+- Galeri membiarkan panah ber-modifier untuk browser dan mengumumkan keterangan bingkai baru.
+- Nama tombol suara tetap; tombol pita tidak lagi memakai status tekan.
+- Tombol bagikan tidak menyalin tautan saat lembar bagikan masih terbuka, dan fokus kembali setelah salin cadangan.
+- Pengujian baru: penyimpanan yang diblokir, event progres dan reset, serta pencarian path artwork.
+
 ## Putaran 11
 
 - Bab 4 "Bulan baru" terbuka.

@@ -34,6 +34,7 @@ function clearSubscription() {
 }
 
 function copyWithTextarea(text) {
+  const previousFocus = document.activeElement;
   const area = document.createElement("textarea");
   area.value = text;
   area.setAttribute("readonly", "");
@@ -48,6 +49,7 @@ function copyWithTextarea(text) {
     ok = false;
   }
   area.remove();
+  previousFocus?.focus?.({ preventScroll: true });
   return ok;
 }
 
@@ -86,8 +88,8 @@ function ShareButton() {
         await navigator.share(data);
         return;
       } catch (error) {
-        // The reader closed the share sheet: respect that and stay quiet.
-        if (error?.name === "AbortError") return;
+        // The reader closed the share sheet, or it is already open: stay quiet.
+        if (error?.name === "AbortError" || error?.name === "InvalidStateError") return;
       }
     }
 

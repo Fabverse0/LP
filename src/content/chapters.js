@@ -105,6 +105,7 @@ export function readLastChapterId() {
 }
 
 export function rememberLastChapter(id) {
+  if (getChapter(id)?.status !== "available") return;
   try {
     window.localStorage.setItem(LAST_CHAPTER_KEY, id);
   } catch {
@@ -119,13 +120,16 @@ export const READ_EVENT = "kage:read";
 export function readChapterIds() {
   try {
     const stored = JSON.parse(window.localStorage.getItem(READ_KEY) ?? "[]");
-    return Array.isArray(stored) ? stored.filter((id) => getChapter(id)) : [];
+    return Array.isArray(stored)
+      ? [...new Set(stored.filter((id) => getChapter(id)?.status === "available"))]
+      : [];
   } catch {
     return [];
   }
 }
 
 export function markChapterRead(id) {
+  if (getChapter(id)?.status !== "available") return;
   const ids = readChapterIds();
   if (ids.includes(id)) return;
   try {
@@ -141,18 +145,19 @@ const SCROLL_KEY = "kage:scroll";
 function readScrollMap() {
   try {
     const stored = JSON.parse(window.localStorage.getItem(SCROLL_KEY) ?? "{}");
-    return stored && typeof stored === "object" ? stored : {};
+    return stored && typeof stored === "object" && !Array.isArray(stored) ? stored : {};
   } catch {
     return {};
   }
 }
 
 export function readScroll(id) {
-  const ratio = Number(readScrollMap()[id]);
-  return Number.isFinite(ratio) ? Math.min(1, Math.max(0, ratio)) : 0;
+  const ratio = readScrollMap()[id];
+  return typeof ratio === "number" && Number.isFinite(ratio) ? Math.min(1, Math.max(0, ratio)) : 0;
 }
 
 export function saveScroll(id, ratio) {
+  if (typeof ratio !== "number" || !Number.isFinite(ratio)) return;
   try {
     window.localStorage.setItem(SCROLL_KEY, JSON.stringify({ ...readScrollMap(), [id]: ratio }));
   } catch {

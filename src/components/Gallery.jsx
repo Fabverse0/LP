@@ -126,6 +126,8 @@ function Lightbox({ index, onNavigate, onClose, returnFocus }) {
   }
 
   function onKeyDown(event) {
+    // Modified arrows belong to the browser, such as Alt + Left for "back".
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key === "ArrowLeft") {
       event.preventDefault();
       step(-1);
@@ -197,7 +199,12 @@ function Lightbox({ index, onNavigate, onClose, returnFocus }) {
                 loading="eager"
               />
             </div>
-            <figcaption id="gallery-lightbox-caption" className="gallery-lightbox__caption">
+            <figcaption
+              id="gallery-lightbox-caption"
+              className="gallery-lightbox__caption"
+              aria-live="polite"
+              aria-atomic="true"
+            >
               <span className="gallery__number">{frame.label}</span>
               <span>{frame.caption}</span>
             </figcaption>
