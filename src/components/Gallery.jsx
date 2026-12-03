@@ -126,6 +126,8 @@ function Lightbox({ index, onNavigate, onClose, returnFocus }) {
   }
 
   function onKeyDown(event) {
+    // Modified arrows belong to the browser, such as Alt + Left for "back".
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key === "ArrowLeft") {
       event.preventDefault();
       step(-1);
