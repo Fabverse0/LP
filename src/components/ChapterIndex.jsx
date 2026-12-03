@@ -12,6 +12,7 @@ import {
   resetReading,
   readingMinutes,
 } from "../content/chapters.js";
+import { readingSummary } from "../content/progress.js";
 import { spelledCount } from "../content/numbers.js";
 import "./ChapterIndex.css";
 
@@ -112,6 +113,7 @@ export default function ChapterIndex({ onOpen, readerOpen = false }) {
   const [confirmingReset, pressReset] = useConfirmReset();
   const hasTrail = Boolean(lastChapter) || readIds.length > 0;
   const openCount = spelledCount(availableChapters.length);
+  const { done, total, minutesLeft } = readingSummary(readIds);
 
   return (
     <section className="chapter-index chapter" id="chapters" aria-labelledby="chapters-title">
@@ -128,6 +130,12 @@ export default function ChapterIndex({ onOpen, readerOpen = false }) {
               Satu jalan, dibagi menjadi bab-bab pendek. {openCount} sudah
               terbuka. Sisanya masih di perjalanan.
             </p>
+            {done > 0 && (
+              <p className="chapter-index__progress">
+                {done} dari {total} bab selesai
+                {done < total && ` · sekitar ${minutesLeft} menit lagi`}
+              </p>
+            )}
             {lastChapter && (
               <button
                 className="chapter-index__resume"
