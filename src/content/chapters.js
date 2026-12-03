@@ -119,13 +119,16 @@ export const READ_EVENT = "kage:read";
 export function readChapterIds() {
   try {
     const stored = JSON.parse(window.localStorage.getItem(READ_KEY) ?? "[]");
-    return Array.isArray(stored) ? stored.filter((id) => getChapter(id)) : [];
+    return Array.isArray(stored)
+      ? [...new Set(stored.filter((id) => getChapter(id)?.status === "available"))]
+      : [];
   } catch {
     return [];
   }
 }
 
 export function markChapterRead(id) {
+  if (getChapter(id)?.status !== "available") return;
   const ids = readChapterIds();
   if (ids.includes(id)) return;
   try {

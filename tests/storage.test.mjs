@@ -50,6 +50,14 @@ test("finished chapters are listed once", () => {
   assert.deepEqual(readChapterIds(), [FIRST, SECOND]);
 });
 
+test("upcoming chapters and duplicate ids in stored progress are ignored", () => {
+  window.localStorage.setItem("kage:read", JSON.stringify([FIRST, UPCOMING, FIRST, "tidak-ada"]));
+  assert.deepEqual(readChapterIds(), [FIRST]);
+
+  markChapterRead(UPCOMING);
+  assert.deepEqual(readChapterIds(), [FIRST]);
+});
+
 test("scroll position is clamped between zero and one", () => {
   assert.equal(readScroll(FIRST), 0);
   saveScroll(FIRST, 0.4);
