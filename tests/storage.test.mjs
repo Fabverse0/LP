@@ -90,3 +90,10 @@ test("an array stored as scroll positions is discarded before saving", () => {
   saveScroll(FIRST, 0.4);
   assert.deepEqual(JSON.parse(window.localStorage.getItem("kage:scroll")), { [FIRST]: 0.4 });
 });
+
+test("invalid stored scroll values do not masquerade as positions", () => {
+  for (const value of [true, [0.7], "0.7", null, {}]) {
+    window.localStorage.setItem("kage:scroll", JSON.stringify({ [FIRST]: value }));
+    assert.equal(readScroll(FIRST), 0);
+  }
+});

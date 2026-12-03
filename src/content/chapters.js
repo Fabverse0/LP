@@ -152,8 +152,8 @@ function readScrollMap() {
 }
 
 export function readScroll(id) {
-  const ratio = Number(readScrollMap()[id]);
-  return Number.isFinite(ratio) ? Math.min(1, Math.max(0, ratio)) : 0;
+  const ratio = readScrollMap()[id];
+  return typeof ratio === "number" && Number.isFinite(ratio) ? Math.min(1, Math.max(0, ratio)) : 0;
 }
 
 export function saveScroll(id, ratio) {
