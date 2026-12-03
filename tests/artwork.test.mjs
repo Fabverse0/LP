@@ -19,6 +19,13 @@ test("an unknown path is passed through unchanged", () => {
   assert.deepEqual(artworkByPath("/images/lain.webp", "100vw"), { src: "/images/lain.webp" });
 });
 
+test("known full-size paths retain responsive sources and sizes", () => {
+  for (const name of ["ronin", "landscape", "roninLayer", "grassLayer"]) {
+    const image = artworkImage(name, "50vw");
+    assert.deepEqual(artworkByPath(image.src, "50vw"), image);
+  }
+});
+
 test("every image path written in the source points at a real file", () => {
   const files = ["index.html", "public/site.webmanifest"];
   for (const folder of ["src", "src/components", "src/content"]) {
