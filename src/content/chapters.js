@@ -145,7 +145,7 @@ const SCROLL_KEY = "kage:scroll";
 function readScrollMap() {
   try {
     const stored = JSON.parse(window.localStorage.getItem(SCROLL_KEY) ?? "{}");
-    return stored && typeof stored === "object" ? stored : {};
+    return stored && typeof stored === "object" && !Array.isArray(stored) ? stored : {};
   } catch {
     return {};
   }

@@ -84,3 +84,9 @@ test("broken stored data falls back to empty values", () => {
   assert.deepEqual(readChapterIds(), []);
   assert.equal(readScroll(FIRST), 0);
 });
+
+test("an array stored as scroll positions is discarded before saving", () => {
+  window.localStorage.setItem("kage:scroll", JSON.stringify([0.7]));
+  saveScroll(FIRST, 0.4);
+  assert.deepEqual(JSON.parse(window.localStorage.getItem("kage:scroll")), { [FIRST]: 0.4 });
+});
