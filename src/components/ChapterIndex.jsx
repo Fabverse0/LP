@@ -100,6 +100,11 @@ function useConfirmReset() {
   return [confirming, press];
 }
 
+function chapterMark(chapter, readIds) {
+  if (readIds.includes(chapter.id)) return " · Selesai";
+  return chapter.id === availableChapters.at(-1).id ? " · Baru" : "";
+}
+
 export default function ChapterIndex({ onOpen, readerOpen = false }) {
   const lastChapter = getChapter(useLastChapterId());
   const readIds = useReadIds();
@@ -159,7 +164,7 @@ export default function ChapterIndex({ onOpen, readerOpen = false }) {
                 </span>
                 <span className="chapter-index__meta">
                   {available
-                    ? `${readingMinutes(chapter)} menit baca${readIds.includes(chapter.id) ? " · Selesai" : ""}`
+                    ? `${readingMinutes(chapter)} menit baca${chapterMark(chapter, readIds)}`
                     : "Segera"}
                 </span>
                 <span className="chapter-index__arrow">
