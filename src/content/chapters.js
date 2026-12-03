@@ -157,6 +157,7 @@ export function readScroll(id) {
 }
 
 export function saveScroll(id, ratio) {
+  if (typeof ratio !== "number" || !Number.isFinite(ratio)) return;
   try {
     window.localStorage.setItem(SCROLL_KEY, JSON.stringify({ ...readScrollMap(), [id]: ratio }));
   } catch {

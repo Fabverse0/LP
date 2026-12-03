@@ -97,3 +97,11 @@ test("invalid stored scroll values do not masquerade as positions", () => {
     assert.equal(readScroll(FIRST), 0);
   }
 });
+
+test("invalid scroll updates do not overwrite a saved position", () => {
+  saveScroll(FIRST, 0.4);
+  for (const value of [NaN, Infinity, -Infinity, null, "0.8"]) {
+    saveScroll(FIRST, value);
+    assert.equal(readScroll(FIRST), 0.4);
+  }
+});
