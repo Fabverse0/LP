@@ -199,7 +199,12 @@ function Lightbox({ index, onNavigate, onClose, returnFocus }) {
                 loading="eager"
               />
             </div>
-            <figcaption id="gallery-lightbox-caption" className="gallery-lightbox__caption">
+            <figcaption
+              id="gallery-lightbox-caption"
+              className="gallery-lightbox__caption"
+              aria-live="polite"
+              aria-atomic="true"
+            >
               <span className="gallery__number">{frame.label}</span>
               <span>{frame.caption}</span>
             </figcaption>
