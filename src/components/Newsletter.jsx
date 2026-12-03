@@ -34,6 +34,7 @@ function clearSubscription() {
 }
 
 function copyWithTextarea(text) {
+  const previousFocus = document.activeElement;
   const area = document.createElement("textarea");
   area.value = text;
   area.setAttribute("readonly", "");
@@ -48,6 +49,7 @@ function copyWithTextarea(text) {
     ok = false;
   }
   area.remove();
+  previousFocus?.focus?.({ preventScroll: true });
   return ok;
 }
 
