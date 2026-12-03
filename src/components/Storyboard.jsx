@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { artworkByPath } from "../content/artwork.js";
 import { panels } from "../content/storyboard.js";
+import { spelledCount } from "../content/numbers.js";
 import "./Storyboard.css";
 
 export default function Storyboard() {
@@ -143,7 +144,7 @@ export default function Storyboard() {
           <header className="storyboard__intro">
             <p className="storyboard__eyebrow">Papan cerita</p>
             <h2 className="storyboard__heading" id="storyboard-title">
-              Lima adegan, satu jalan
+              {spelledCount(panels.length)} adegan, satu jalan
             </h2>
             <p className="storyboard__hint" aria-hidden="true">
               <span>Gulir</span>

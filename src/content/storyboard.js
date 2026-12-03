@@ -53,6 +53,18 @@ const scenes = [
     },
   },
   {
+    id: "pagar",
+    title: "Pagar desa",
+    chapter: 4,
+    line: "Gerobak turun ke sungai. Ia menambah minyak lentera dan menunggu.",
+    tone: "blue",
+    image: {
+      src: "/images/kage-ronin-4k.webp",
+      alt: "Ronin berjaga sendirian menghadap arah matahari.",
+      position: "50% 70%",
+    },
+  },
+  {
     id: "celah",
     title: "Celah gunung",
     chapter: 5,
