@@ -115,3 +115,23 @@ test("reading events are emitted only when progress changes", () => {
   markChapterRead(UPCOMING);
   assert.deepEqual(events, [["kage:last-chapter", FIRST], ["kage:read", FIRST]]);
 });
+
+test("blocked storage does not throw or announce unsaved progress", () => {
+  const events = [];
+  window.dispatchEvent = (event) => events.push(event);
+  window.localStorage = {
+    getItem() { throw new Error("blocked"); },
+    setItem() { throw new Error("blocked"); },
+    removeItem() { throw new Error("blocked"); },
+  };
+  assert.equal(readLastChapterId(), null);
+  assert.deepEqual(readChapterIds(), []);
+  assert.equal(readScroll(FIRST), 0);
+  assert.doesNotThrow(() => {
+    rememberLastChapter(FIRST);
+    markChapterRead(FIRST);
+    saveScroll(FIRST, 0.5);
+    resetReading();
+  });
+  assert.deepEqual(events, []);
+});
