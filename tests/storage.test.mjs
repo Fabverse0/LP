@@ -135,3 +135,14 @@ test("blocked storage does not throw or announce unsaved progress", () => {
   });
   assert.deepEqual(events, []);
 });
+
+test("reset announces cleared progress and preserves unrelated storage", () => {
+  rememberLastChapter(FIRST);
+  markChapterRead(FIRST);
+  window.localStorage.setItem("unrelated", "keep");
+  const events = [];
+  window.dispatchEvent = (event) => events.push([event.type, event.detail]);
+  resetReading();
+  assert.deepEqual(events, [["kage:last-chapter", null], ["kage:read", null]]);
+  assert.equal(window.localStorage.getItem("unrelated"), "keep");
+});
