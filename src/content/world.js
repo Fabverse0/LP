@@ -56,6 +56,23 @@ export const characters = [
     },
   },
   {
+    id: "ishida",
+    name: "Ishida",
+    role: "Pembawa perintah",
+    kanji: "石",
+    reading: "ishi · batu",
+    bio: [
+      "Ia berjaga di gerbang yang sama dengan Kage selama tujuh musim dingin.",
+      "Ia datang membawa perintah orang yang telah mati, dan belum tahu apakah ia masih bisa memilih.",
+    ],
+    quote: "Kau tidak bisa melepas lambang dari dirimu sendiri.",
+    image: {
+      src: "/images/kage-landscape-4k.webp",
+      alt: "Punggung gunung gelap, arah datangnya para penunggang.",
+      position: "76% 52%",
+    },
+  },
+  {
     id: "tuan",
     name: "Sang tuan",
     role: "Yang telah mati",
