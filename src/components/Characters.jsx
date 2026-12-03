@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import { characters } from "../content/world.js";
 import { artworkByPath } from "../content/artwork.js";
+import { spelledCount } from "../content/numbers.js";
 import "./Characters.css";
 
 const KEY_STEPS = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
@@ -32,7 +33,7 @@ export default function Characters() {
       <div className="characters__layout">
         <header className="characters__heading" data-reveal>
           <p className="characters__eyebrow">Tokoh</p>
-          <h2 id="characters-title">Empat orang di satu jalan</h2>
+          <h2 id="characters-title">{spelledCount(characters.length)} orang di satu jalan</h2>
         </header>
 
         <div className="characters__list" role="tablist" aria-label="Pilih tokoh" aria-orientation="vertical"

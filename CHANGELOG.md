@@ -1,5 +1,13 @@
 # Catatan perubahan
 
+## Putaran 11
+
+- Bab 4 "Bulan baru" terbuka.
+- Tokoh baru Ishida dan istilah "Gulungan" di glosarium.
+- Adegan keenam "Pagar desa" di storyboard; label adegan disusun dari daftar bab.
+- Hitungan dalam kata (tokoh, istilah, adegan, bab) diturunkan dari data.
+- Bab terbuka terbaru yang belum selesai ditandai "Baru".
+
 ## Putaran 10
 
 - Varian artwork 1280px dan 1920px diturunkan dari sumber 4K (`scripts/resize-artwork.py`).

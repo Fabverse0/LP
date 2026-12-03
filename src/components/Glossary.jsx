@@ -1,5 +1,6 @@
 import React from "react";
 import { glossary } from "../content/world.js";
+import { spelledCount } from "../content/numbers.js";
 import "./Glossary.css";
 
 export default function Glossary() {
@@ -10,7 +11,7 @@ export default function Glossary() {
           <p className="glossary__eyebrow">Dunia</p>
           <h2 id="glossary-title">Kata-kata yang dibawa angin</h2>
           <p className="glossary__lead">
-            Delapan kata dari jalan menuju gunung. Buka satu, dan dengar maknanya.
+            {spelledCount(glossary.length)} kata dari jalan menuju gunung. Buka satu, dan dengar maknanya.
           </p>
         </header>
 

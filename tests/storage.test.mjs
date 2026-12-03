@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 import {
+  chapters,
   markChapterRead,
   readChapterIds,
   readLastChapterId,
@@ -12,6 +13,7 @@ import {
 
 const FIRST = "jalan-tanpa-tuan";
 const SECOND = "sungai-yang-sama";
+const UPCOMING = chapters.find((chapter) => chapter.status === "soon").id;
 
 function installBrowserStub() {
   const store = new Map();
@@ -37,7 +39,7 @@ test("the last chapter is remembered and only open chapters count", () => {
   assert.equal(readLastChapterId(), null);
   rememberLastChapter(SECOND);
   assert.equal(readLastChapterId(), SECOND);
-  rememberLastChapter("bulan-baru");
+  rememberLastChapter(UPCOMING);
   assert.equal(readLastChapterId(), null);
 });
 

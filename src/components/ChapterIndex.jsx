@@ -12,9 +12,8 @@ import {
   resetReading,
   readingMinutes,
 } from "../content/chapters.js";
+import { spelledCount } from "../content/numbers.js";
 import "./ChapterIndex.css";
-
-const countWords = ["nol", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh"];
 
 function pad(number) {
   return String(number).padStart(2, "0");
@@ -101,14 +100,18 @@ function useConfirmReset() {
   return [confirming, press];
 }
 
+function chapterMark(chapter, readIds) {
+  if (readIds.includes(chapter.id)) return " · Selesai";
+  return chapter.id === availableChapters.at(-1).id ? " · Baru" : "";
+}
+
 export default function ChapterIndex({ onOpen, readerOpen = false }) {
   const lastChapter = getChapter(useLastChapterId());
   const readIds = useReadIds();
   const resumePercent = useResumePercent(lastChapter?.id, readerOpen);
   const [confirmingReset, pressReset] = useConfirmReset();
   const hasTrail = Boolean(lastChapter) || readIds.length > 0;
-  const openWord = String(countWords[availableChapters.length] ?? availableChapters.length);
-  const openCount = openWord[0].toUpperCase() + openWord.slice(1);
+  const openCount = spelledCount(availableChapters.length);
 
   return (
     <section className="chapter-index chapter" id="chapters" aria-labelledby="chapters-title">
@@ -161,7 +164,7 @@ export default function ChapterIndex({ onOpen, readerOpen = false }) {
                 </span>
                 <span className="chapter-index__meta">
                   {available
-                    ? `${readingMinutes(chapter)} menit baca${readIds.includes(chapter.id) ? " · Selesai" : ""}`
+                    ? `${readingMinutes(chapter)} menit baca${chapterMark(chapter, readIds)}`
                     : "Segera"}
                 </span>
                 <span className="chapter-index__arrow">

@@ -1,69 +1,8 @@
 import React, { useEffect, useRef } from "react";
 import { artworkByPath } from "../content/artwork.js";
+import { panels } from "../content/storyboard.js";
+import { spelledCount } from "../content/numbers.js";
 import "./Storyboard.css";
-
-const PANELS = [
-  {
-    id: "ladang",
-    title: "Ladang",
-    kicker: "Bab 1 · Jalan tanpa tuan",
-    line: "Rumput menutup bekas langkah. Matahari tinggal merah.",
-    tone: "blue",
-    image: {
-      src: "/images/kage-ronin-4k.webp",
-      alt: "Siluet ronin berdiri di rumput gelap di depan matahari merah.",
-      position: "50% 62%",
-    },
-  },
-  {
-    id: "gerobak",
-    title: "Gerobak",
-    kicker: "Bab 1 · Roda di lumpur",
-    line: "Sebuah roda tersangkut di lumpur. Untuk pertama kali, ia berhenti.",
-    tone: "red",
-    image: {
-      src: "/images/kage-landscape-4k.webp",
-      alt: "Jalan tanah turun dari ladang menuju pepohonan.",
-      position: "24% 78%",
-    },
-  },
-  {
-    id: "sungai",
-    title: "Sungai",
-    kicker: "Bab 2 · Sungai yang sama",
-    line: "Jembatan sudah dirobohkan. Mereka menyeberang di air setinggi lutut.",
-    tone: "night",
-    image: {
-      src: "/images/kage-landscape-4k.webp",
-      alt: "Lembah gelap di bawah langit senja.",
-      position: "74% 88%",
-    },
-  },
-  {
-    id: "kain",
-    title: "Kain tanpa lambang",
-    kicker: "Bab 3 · Kain tanpa lambang",
-    line: "Bekas jahitan membentuk lingkaran kosong. Ia tidak mau membawanya lagi.",
-    tone: "paper",
-    image: {
-      src: "/images/kage-ronin-layer.webp",
-      alt: "Siluet ronin tanpa latar, hanya bayangan.",
-      position: "50% 58%",
-    },
-  },
-  {
-    id: "celah",
-    title: "Celah gunung",
-    kicker: "Bab 5 · Segera",
-    line: "Jalan yang ditinggalkan kemarin masih menunggu jawabannya.",
-    tone: "ember",
-    image: {
-      src: "/images/kage-landscape-4k.webp",
-      alt: "Matahari merah besar di atas punggung gunung.",
-      position: "50% 28%",
-    },
-  },
-];
 
 export default function Storyboard() {
   const section = useRef(null);
@@ -205,7 +144,7 @@ export default function Storyboard() {
           <header className="storyboard__intro">
             <p className="storyboard__eyebrow">Papan cerita</p>
             <h2 className="storyboard__heading" id="storyboard-title">
-              Lima adegan, satu jalan
+              {spelledCount(panels.length)} adegan, satu jalan
             </h2>
             <p className="storyboard__hint" aria-hidden="true">
               <span>Gulir</span>
@@ -216,7 +155,7 @@ export default function Storyboard() {
           </header>
 
           <ol className="storyboard__list">
-            {PANELS.map((panel, index) => (
+            {panels.map((panel, index) => (
               <li key={panel.id} className="storyboard__item">
                 <article
                   className={`storyboard__panel storyboard__panel--${panel.tone}`}

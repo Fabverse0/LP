@@ -24,7 +24,7 @@ pengujian dengan runner bawaan Node (`tests/`, butuh Node 20 atau lebih baru).
 | Gerhana | `#eclipse` | Matahari tumbuh menelan layar, lalu berbalik ke malam |
 | Bab | `#chapters` | Daftar bab dan tombol lanjut membaca |
 | Suasana | `#hour` | Senja, sisa bara, malam: mengubah seluruh warna halaman |
-| Tokoh | `#characters` | Empat tokoh dengan panel yang berganti |
+| Tokoh | `#characters` | Daftar tokoh dengan panel yang berganti |
 | Dunia | `#world` | Glosarium berkanji |
 | Storyboard | `#storyboard` | Panel menyamping yang digerakkan scroll vertikal |
 | Perjalanan | `#journey` | Rute yang tergambar mengikuti scroll |
@@ -47,6 +47,12 @@ Bab yang sudah digulir sampai hampir habis ditandai "Selesai" di daftar bab
 (disimpan di `localStorage`, tidak ada data yang dikirim ke mana pun).
 
 Arah desain dan alasannya ada di [DESIGN.md](DESIGN.md).
+
+## Menambah bab
+
+Isi `paragraphs` dan ubah `status` menjadi `"available"` di `src/content/chapters.js`,
+lalu tambahkan judulnya ke daftar fallback di `index.html`. Daftar bab, peta, storyboard,
+dan hitungan di halaman mengikuti sendiri; `npm test` akan gagal jika ada yang tertinggal.
 
 ## Struktur
 
