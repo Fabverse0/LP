@@ -105,3 +105,13 @@ test("invalid scroll updates do not overwrite a saved position", () => {
     assert.equal(readScroll(FIRST), 0.4);
   }
 });
+
+test("reading events are emitted only when progress changes", () => {
+  const events = [];
+  window.dispatchEvent = (event) => events.push([event.type, event.detail]);
+  rememberLastChapter(FIRST);
+  markChapterRead(FIRST);
+  markChapterRead(FIRST);
+  markChapterRead(UPCOMING);
+  assert.deepEqual(events, [["kage:last-chapter", FIRST], ["kage:read", FIRST]]);
+});
