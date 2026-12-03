@@ -19,7 +19,8 @@ export default function KeyboardHelp({ shortcuts = [], title = "Pintasan papan k
   useEffect(() => {
     function onKeyDown(event) {
       if (event.key !== "?" || event.ctrlKey || event.metaKey || event.altKey) return;
-      if (event.defaultPrevented || isTypingTarget(event.target)) return;
+      // Holding the key must not flicker the dialog open and shut.
+      if (event.repeat || event.defaultPrevented || isTypingTarget(event.target)) return;
 
       const element = dialog.current;
       if (!element) return;
