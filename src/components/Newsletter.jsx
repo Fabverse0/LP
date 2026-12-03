@@ -86,8 +86,8 @@ function ShareButton() {
         await navigator.share(data);
         return;
       } catch (error) {
-        // The reader closed the share sheet: respect that and stay quiet.
-        if (error?.name === "AbortError") return;
+        // The reader closed the share sheet, or it is already open: stay quiet.
+        if (error?.name === "AbortError" || error?.name === "InvalidStateError") return;
       }
     }
 
