@@ -14,6 +14,7 @@
   --size-display: clamp(4.25rem, 9vw, 9.5rem);
   --font-display: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
   --font-text: "Source Serif 4", Georgia, serif;
+  --font-kanji: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", "Source Han Serif", serif;
 
   font-family: var(--font-text);
   font-size: var(--size-body);
@@ -70,6 +71,14 @@ a {
 
 button {
   border: 0;
+}
+
+/* Libre Franklin and Source Serif carry no kanji, so every Japanese run gets the
+   same Mincho stack instead of whatever sans the system falls back to. */
+/* The element prefix lifts this above single-class component rules; romaji
+   (ja-Latn) is Latin script and keeps the text face. */
+html :lang(ja):not(:lang(ja-Latn)) {
+  font-family: var(--font-kanji);
 }
 
 button:not(:disabled),
@@ -369,7 +378,7 @@ p {
   top: 12%;
   right: calc(var(--gutter) + 2vw);
   color: transparent;
-  font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-family: var(--font-kanji);
   font-size: clamp(14rem, 32vw, 36rem);
   line-height: 0.85;
   pointer-events: none;
@@ -1522,5 +1531,38 @@ p {
     color: #000 !important;
     text-shadow: none !important;
     -webkit-text-stroke: 0 !important;
+  }
+}
+
+@media (forced-colors: active) {
+  /* Backgrounds are replaced by system colours, so buttons need a visible edge. */
+  button:not(:disabled),
+  [role="tab"] {
+    border: 2px solid ButtonText;
+  }
+
+  :focus-visible {
+    outline-color: Highlight;
+  }
+
+  .hero__kanji,
+  .film-grain,
+  .ember-field {
+    display: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .film-grain {
+    display: none;
+  }
+
+  .hero__kanji {
+    -webkit-text-stroke-color: rgb(255 255 255 / 60%);
+  }
+
+  .hero__description,
+  .hero__meta {
+    text-shadow: 0 1px 3px rgb(5 10 15 / 85%);
   }
 }
