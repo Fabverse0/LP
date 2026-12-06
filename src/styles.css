@@ -1533,3 +1533,21 @@ p {
     -webkit-text-stroke: 0 !important;
   }
 }
+
+@media (forced-colors: active) {
+  /* Backgrounds are replaced by system colours, so buttons need a visible edge. */
+  button:not(:disabled),
+  [role="tab"] {
+    border: 2px solid ButtonText;
+  }
+
+  :focus-visible {
+    outline-color: Highlight;
+  }
+
+  .hero__kanji,
+  .film-grain,
+  .ember-field {
+    display: none;
+  }
+}
