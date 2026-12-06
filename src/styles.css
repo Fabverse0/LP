@@ -1551,3 +1551,18 @@ p {
     display: none;
   }
 }
+
+@media (prefers-contrast: more) {
+  .film-grain {
+    display: none;
+  }
+
+  .hero__kanji {
+    -webkit-text-stroke-color: rgb(255 255 255 / 60%);
+  }
+
+  .hero__description,
+  .hero__meta {
+    text-shadow: 0 1px 3px rgb(5 10 15 / 85%);
+  }
+}
