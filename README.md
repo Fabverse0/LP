@@ -48,6 +48,13 @@ Bab yang sudah digulir sampai hampir habis ditandai "Selesai" di daftar bab
 
 Arah desain dan alasannya ada di [DESIGN.md](DESIGN.md).
 
+## Sebelum commit
+
+Jalankan `npm run check` dan `npm test`. Pengujian juga menjaga hal yang tidak terlihat
+di build: tanpa em dash di teks halaman, tanda kutip dan spasi prosa bab yang rapi,
+kontras palet tiap suasana, tautan navigasi yang punya bagian tujuan, serta dasar
+`index.html` (bahasa, judul, viewport, zoom tidak diblokir).
+
 ## Menambah bab
 
 Isi `paragraphs` dan ubah `status` menjadi `"available"` di `src/content/chapters.js`,
