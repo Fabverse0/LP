@@ -1,5 +1,14 @@
 # Catatan perubahan
 
+## Putaran 13
+
+- Stylesheet Google Fonts dimuat tanpa memblokir render pertama (`preload`, dengan cadangan `noscript`).
+- Semua teks Jepang memakai satu tumpukan font Mincho lewat token `--font-kanji`; romaji tetap huruf Latin.
+- Mode warna paksa: tombol mendapat garis tepi, dekorasi (kanji hero, grain, bara) disembunyikan.
+- Mode kontras tinggi: teks hero lebih tegas dan grain mati.
+- Pengujian baru: tanpa em dash di teks halaman, kebersihan prosa bab, dasar `index.html`.
+- `.gitignore` mengabaikan log, metadata OS, dan keluaran cakupan.
+
 ## Putaran 12
 
 - Daftar bab menampilkan jumlah bab selesai dan perkiraan menit tersisa.
