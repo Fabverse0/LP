@@ -35,7 +35,7 @@
   stroke-width: 2.5;
   stroke-dasharray: 2400;
   stroke-dashoffset: 2400;
-  font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", "Source Han Serif", serif;
+  font-family: var(--font-kanji);
   font-size: 330px;
   font-weight: 900;
   animation:
