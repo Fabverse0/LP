@@ -30,6 +30,11 @@ export default function Glossary() {
               placeholder="Misalnya: ronin"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key !== "Escape" || !query) return;
+                event.preventDefault();
+                setQuery("");
+              }}
             />
           </div>
 
