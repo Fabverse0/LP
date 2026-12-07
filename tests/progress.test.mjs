@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { availableChapters, readingMinutes } from "../src/content/chapters.js";
-import { readingSummary } from "../src/content/progress.js";
+import { readingSummary, remainingMinutes } from "../src/content/progress.js";
 
 test("summarizes available chapter progress", () => {
   const summary = readingSummary([]);
@@ -40,4 +40,17 @@ test("supports an empty chapter list", () => {
     total: 0,
     minutesLeft: 0,
   });
+});
+
+test("minutes left shrink with the position and end at zero", () => {
+  const chapter = availableChapters[0];
+  assert.equal(remainingMinutes(chapter, 0), readingMinutes(chapter));
+  assert.ok(remainingMinutes(chapter, 0.6) <= remainingMinutes(chapter, 0));
+  assert.equal(remainingMinutes(chapter, 0.95), 0);
+});
+
+test("an odd position counts as the start", () => {
+  const chapter = availableChapters[0];
+  assert.equal(remainingMinutes(chapter, Number.NaN), readingMinutes(chapter));
+  assert.equal(remainingMinutes(chapter, -3), readingMinutes(chapter));
 });
