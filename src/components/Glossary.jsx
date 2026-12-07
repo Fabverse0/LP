@@ -33,6 +33,19 @@ export default function Glossary() {
             />
           </div>
 
+          <p className="glossary__count" role="status">
+            {query.trim() ? `${matches.length} dari ${glossary.length} kata cocok.` : ""}
+          </p>
+
+          {matches.length === 0 && (
+            <div className="glossary__empty">
+              <p>Tidak ada kata yang cocok dengan pencarian itu.</p>
+              <button type="button" onClick={() => setQuery("")}>
+                Tampilkan semua kata
+              </button>
+            </div>
+          )}
+
           {matches.map((entry) => (
             <details className="glossary__item" key={entry.id} name="kage-glossary">
               <summary className="glossary__summary">
