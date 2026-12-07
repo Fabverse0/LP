@@ -10,6 +10,7 @@ import {
   saveScroll,
 } from "../content/chapters.js";
 import { artworkImage } from "../content/artwork.js";
+import { remainingMinutes } from "../content/progress.js";
 import { readReaderTheme, readerThemes, saveReaderTheme } from "../content/preferences.js";
 import "./ChapterReader.css";
 
@@ -71,6 +72,7 @@ export default function ChapterReader({
   const title = useRef(null);
   const navigated = useRef(false);
   const progress = useRef(null);
+  const remaining = useRef(null);
   const saveTimer = useRef(0);
   const pendingSave = useRef(null);
   const [copyNote, setCopyNote] = useState("");
@@ -130,6 +132,10 @@ export default function ChapterReader({
     const distance = element.scrollHeight - element.clientHeight;
     const ratio = distance > 0 ? Math.min(1, Math.max(0, element.scrollTop / distance)) : 0;
     progress.current.style.transform = `scaleX(${ratio})`;
+    if (remaining.current) {
+      const minutes = remainingMinutes(chapter, ratio);
+      remaining.current.textContent = minutes ? `Sekitar ${minutes} menit lagi` : "Akhir bab";
+    }
     if (distance > 0 && ratio >= 0.92) markChapterRead(currentId);
     if (distance > 0) {
       window.clearTimeout(saveTimer.current);
@@ -301,6 +307,8 @@ export default function ChapterReader({
           </svg>
         </button>
       </header>
+
+      <p className="reader__remaining" ref={remaining} />
 
       <article className="reader__chapter" key={chapter.id}>
         <header className="reader__heading">
