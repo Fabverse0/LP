@@ -46,3 +46,13 @@ for (const [name, palette] of Object.entries(atmospheres)) {
     assert.ok(value >= 4.5, `night on --pink-paper is ${value.toFixed(2)}:1`);
   });
 }
+
+test("the paper reading theme passes AA for text and controls", () => {
+  const sheet = readFileSync(new URL("../src/components/ChapterReader.css", import.meta.url), "utf8");
+  const block = sheet.match(/\.reader\.reader--paper \{([^}]*)\}/)[1];
+  const paper = Object.fromEntries(
+    [...block.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]),
+  );
+  assert.ok(ratio(paper.paper, paper.night) >= 4.5, "body text");
+  assert.ok(ratio(paper.night, paper["pink-paper"]) >= 4.5, "hovered control");
+});
