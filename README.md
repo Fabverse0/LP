@@ -48,6 +48,13 @@ Bab yang sudah digulir sampai hampir habis ditandai "Selesai" di daftar bab
 
 Arah desain dan alasannya ada di [DESIGN.md](DESIGN.md).
 
+## Membaca dan mencari
+
+- Pembaca bab punya tema **Gelap** dan **Kertas**; pilihannya tersimpan di perangkat.
+- Sudut bawah pembaca menunjukkan perkiraan menit tersisa berdasarkan posisi gulir.
+- Glosarium bisa dicari. Tanda diakritik diabaikan ("ronin" menemukan "rōnin"),
+  dan Escape mengosongkan kolom pencarian.
+
 ## Sebelum commit
 
 Jalankan `npm run check` dan `npm test`. Pengujian juga menjaga hal yang tidak terlihat
