@@ -17,6 +17,13 @@ Dial: ENERGY 3 / RHYTHM 3 / MOTION 3.
   serif menjaga bacaan panjang nyaman.
 - **Bentuk:** sudut tajam, tanpa kartu membulat. Warna datar menjadi bidang penuh.
 
+## Tema baca
+
+- **Kertas** menukar token malam dan kertas hanya di dalam pembaca, memakai warna yang
+  sudah ada di palet. Alasannya: bacaan panjang di siang hari lebih nyaman gelap di atas
+  terang, tanpa menambah warna baru.
+- Halaman di luar pembaca tetap gelap karena identitasnya senja.
+
 ## Alasan komposisi
 
 - Setiap bagian adalah satu bab warna dengan komposisinya sendiri, bukan template
