@@ -10,6 +10,7 @@ import {
   saveScroll,
 } from "../content/chapters.js";
 import { artworkImage } from "../content/artwork.js";
+import { readReaderTheme, readerThemes, saveReaderTheme } from "../content/preferences.js";
 import "./ChapterReader.css";
 
 const ordinals = ["pertama", "kedua", "ketiga", "keempat", "kelima", "keenam", "ketujuh"];
@@ -77,6 +78,7 @@ export default function ChapterReader({
   const [currentId, setCurrentId] = useState(() => resolveChapterId(chapterId));
   const [requested, setRequested] = useState(null);
   const [textSize, setTextSize] = useState(readTextSize);
+  const [theme, setTheme] = useState(readReaderTheme);
 
   // Sync to the requested chapter while rendering, so effects never see a stale chapter on open.
   const request = isOpen ? chapterId ?? "" : null;
@@ -188,6 +190,11 @@ export default function ChapterReader({
     scheduleProgress();
   }
 
+  function chooseTheme(id) {
+    setTheme(id);
+    saveReaderTheme(id);
+  }
+
   function goTo(target) {
     if (!target) return;
     navigated.current = true;
@@ -232,7 +239,7 @@ export default function ChapterReader({
     <dialog
       ref={dialog}
       id="chapter-reader"
-      className={`reader reader--text-${textSize}`}
+      className={`reader reader--text-${textSize} reader--${theme}`}
       aria-labelledby="reader-title"
       aria-describedby="reader-intro"
       onClose={onClose}
@@ -302,6 +309,19 @@ export default function ChapterReader({
           </p>
           <h2 id="reader-title" ref={title} tabIndex={-1}>{chapter.title}</h2>
           <p className="reader__intro" id="reader-intro">{chapter.intro}</p>
+          <div className="reader__themes" role="group" aria-label="Tema baca">
+            {readerThemes.map((option) => (
+              <button
+                key={option.id}
+                className="reader__theme"
+                type="button"
+                aria-pressed={theme === option.id}
+                onClick={() => chooseTheme(option.id)}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
         </header>
 
         <figure className="reader__cover">
