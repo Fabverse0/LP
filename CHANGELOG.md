@@ -1,5 +1,13 @@
 # Catatan perubahan
 
+## Putaran 14
+
+- Tema baca "Kertas" di pembaca bab, tersimpan di perangkat, lolos kontras AA di tiga suasana.
+- Perkiraan menit tersisa saat membaca.
+- Pencarian glosarium tanpa peduli diakritik, dengan jumlah hasil, keadaan kosong, dan Escape.
+- Kontrol baru tidak ikut tercetak.
+- Pengujian baru untuk preferensi tema, kontras tema kertas, sisa menit, dan pencarian.
+
 ## Putaran 13
 
 - Stylesheet Google Fonts dimuat tanpa memblokir render pertama (`preload`, dengan cadangan `noscript`).
