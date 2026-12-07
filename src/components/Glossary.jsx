@@ -1,9 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
+import { searchGlossary } from "../content/search.js";
 import { glossary } from "../content/world.js";
 import { spelledCount } from "../content/numbers.js";
 import "./Glossary.css";
 
 export default function Glossary() {
+  const [query, setQuery] = useState("");
+  const matches = searchGlossary(glossary, query);
+
   return (
     <section className="glossary" id="world" aria-labelledby="glossary-title">
       <div className="glossary__layout">
@@ -16,11 +20,24 @@ export default function Glossary() {
         </header>
 
         <div className="glossary__list">
-          {glossary.map((entry, index) => (
+          <div className="glossary__search">
+            <label htmlFor="glossary-query">Cari kata</label>
+            <input
+              id="glossary-query"
+              type="search"
+              autoComplete="off"
+              spellCheck={false}
+              placeholder="Misalnya: ronin"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          </div>
+
+          {matches.map((entry) => (
             <details className="glossary__item" key={entry.id} name="kage-glossary">
               <summary className="glossary__summary">
                 <span className="glossary__index" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
+                  {String(glossary.indexOf(entry) + 1).padStart(2, "0")}
                 </span>
                 <h3 className="glossary__term">{entry.term}</h3>
                 <span className="glossary__kanji" lang="ja" aria-hidden="true">

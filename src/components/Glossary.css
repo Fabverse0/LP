@@ -243,3 +243,33 @@
     height: 22px;
   }
 }
+
+.glossary__search {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 24px;
+  font-family: var(--font-display);
+  font-size: var(--size-small);
+}
+
+.glossary__search input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 2px solid var(--paper);
+  border-radius: 0;
+  background: transparent;
+  color: var(--paper);
+  font: inherit;
+  font-size: var(--size-body);
+}
+
+.glossary__search input::placeholder {
+  color: var(--pink-paper);
+  opacity: 1;
+}
+
+.glossary__search input:focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 4px;
+}
