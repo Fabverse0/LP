@@ -557,3 +557,10 @@ button.reader__turn:hover {
   font-size: var(--size-small);
   pointer-events: none;
 }
+
+@media print {
+  .reader__themes,
+  .reader__remaining {
+    display: none !important;
+  }
+}
