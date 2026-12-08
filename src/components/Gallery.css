@@ -344,3 +344,10 @@
 .gallery button:focus-visible {
   outline-color: var(--night);
 }
+
+/* The longest word in the title is wider than a small phone at full display size. */
+@media (max-width: 360px) {
+  .gallery__title {
+    font-size: 3.5rem;
+  }
+}
