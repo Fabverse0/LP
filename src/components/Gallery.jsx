@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { frameNumber, frames } from "../content/gallery.js";
+import { spelledCount } from "../content/numbers.js";
 import "./Gallery.css";
 
 export function FrameImage({ frame, className, loading = "lazy" }) {
@@ -167,7 +168,7 @@ export default function Gallery() {
         <header className="gallery__header">
           <h2 id="gallery-title" className="gallery__title">Bingkai</h2>
           <p className="gallery__lead">
-            Tujuh potongan dari satu senja. Dekati matahari, rumput, dan punggung
+            {spelledCount(frames.length)} potongan dari satu senja. Dekati matahari, rumput, dan punggung
             seorang ronin yang tidak pernah menoleh.
           </p>
         </header>
