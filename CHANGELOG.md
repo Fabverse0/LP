@@ -1,5 +1,11 @@
 # Catatan perubahan
 
+## Putaran 15
+
+- Lightbox galeri punya pemilih nomor bingkai, serta Home dan End untuk bingkai pertama dan terakhir.
+- Data bingkai pindah ke `src/content/gallery.js` dan diuji; jumlah di pengantar galeri mengikuti data.
+- Dialog pintasan menulis "atau" di antara tombol pilihan, bukan `+` yang terbaca sebagai kombinasi, dan mencantumkan tombol galeri.
+
 ## Putaran 14
 
 - Tema baca "Kertas" di pembaca bab, tersimpan di perangkat, lolos kontras AA di tiga suasana.

@@ -21,12 +21,14 @@
 
 .keyboard-help__panel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(28px, 5vw, 56px);
   padding: clamp(24px, 4vw, 56px);
 }
 
 .keyboard-help__bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 24px;
@@ -97,6 +99,7 @@
 
 .keyboard-help__keys {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
 }
@@ -116,7 +119,7 @@
   text-transform: uppercase;
 }
 
-.keyboard-help__plus {
+.keyboard-help__or {
   font-family: var(--font-display);
   font-size: var(--size-lead);
 }

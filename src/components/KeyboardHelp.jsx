@@ -86,9 +86,7 @@ export default function KeyboardHelp({ shortcuts = [], title = "Pintasan papan k
                 {shortcut.keys.map((key, index) => (
                   <React.Fragment key={key}>
                     {index > 0 && (
-                      <span className="keyboard-help__plus" aria-hidden="true">
-                        +
-                      </span>
+                      <span className="keyboard-help__or">atau</span>
                     )}
                     <kbd className="keyboard-help__key">{key}</kbd>
                   </React.Fragment>
