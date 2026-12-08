@@ -1,10 +1,17 @@
 # Catatan perubahan
 
+## Putaran 16
+
+- Di ponsel kecil, formulir "Kabari aku", larik gerhana, serta judul daftar bab dan galeri tidak lagi melewati layar.
+- Keterangan peta perjalanan disusun dari titik yang digambar; sebelumnya menyebut tempat yang sudah tidak ada.
+- Nomor di peta lebih terbaca di ponsel, dan tiap bab yang terbuka bisa langsung dibaca dari keterangan peta.
+
 ## Putaran 15
 
 - Lightbox galeri punya pemilih nomor bingkai, serta Home dan End untuk bingkai pertama dan terakhir.
 - Data bingkai pindah ke `src/content/gallery.js` dan diuji; jumlah di pengantar galeri mengikuti data.
 - Dialog pintasan menulis "atau" di antara tombol pilihan, bukan `+` yang terbaca sebagai kombinasi, dan mencantumkan tombol galeri.
+- Lightbox galeri dan dialog pintasan tidak lagi melebar melewati layar 320px.
 
 ## Putaran 14
 
