@@ -29,7 +29,7 @@ pengujian dengan runner bawaan Node (`tests/`, butuh Node 20 atau lebih baru).
 | Storyboard | `#storyboard` | Panel menyamping yang digerakkan scroll vertikal |
 | Perjalanan | `#journey` | Rute yang tergambar mengikuti scroll |
 | Kabari aku | `#join` | Form demo, hanya tersimpan di perangkat |
-| Bingkai | `#gallery` | Galeri dengan lightbox |
+| Bingkai | `#gallery` | Galeri dengan lightbox: panah, usap, Home/End, dan pemilih nomor bingkai |
 
 ## Pintasan keyboard
 
