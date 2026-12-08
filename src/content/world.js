@@ -187,6 +187,12 @@ export const waypoints = route.map((stop) => {
   };
 });
 
+// Keterangan peta untuk pembaca layar, disusun dari titik yang digambar.
+export function journeyDescription(stops = waypoints) {
+  const places = stops.map((stop) => stop.place.toLowerCase());
+  return `Peta jalur Kage, berurutan: ${places.join(", ")}.`;
+}
+
 // Larik pendek untuk pita berjalan. Tiga larik pertama membentuk haiku 5-7-5.
 export const haiku = {
   title: "Haiku senja",

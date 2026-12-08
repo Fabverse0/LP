@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { journeyPath, waypoints } from "../content/world.js";
+import { journeyDescription, journeyPath, waypoints } from "../content/world.js";
 import { spelledCount } from "../content/numbers.js";
 import "./JourneyMap.css";
 
@@ -102,10 +102,7 @@ export default function JourneyMap() {
             aria-labelledby="journey-map-title"
             preserveAspectRatio="xMidYMid meet"
           >
-            <title id="journey-map-title">
-              Peta jalur Kage dari ladang, melewati persimpangan, jalan sungai, dan jembatan, menuju celah
-              gunung.
-            </title>
+            <title id="journey-map-title">{journeyDescription()}</title>
             <path className="journey__ridge" d={RIDGE} />
             <path className="journey__route-ghost" d={journeyPath} pathLength="1" />
             <path className="journey__route" d={journeyPath} pathLength="1" ref={route} />
