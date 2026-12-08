@@ -337,3 +337,10 @@ button.chapter-index__row:focus-visible .chapter-index__arrow {
 .chapter-index__reset:hover {
   color: var(--pink-paper);
 }
+
+/* The longest word in the title is wider than a small phone at full display size. */
+@media (max-width: 360px) {
+  .chapter-index__title {
+    font-size: 3.5rem;
+  }
+}

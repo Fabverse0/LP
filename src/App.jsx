@@ -476,7 +476,7 @@ function App() {
 
         <Storyboard />
 
-        <JourneyMap />
+        <JourneyMap onOpen={openChapter} />
 
         <Newsletter />
 
