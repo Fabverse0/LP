@@ -135,6 +135,21 @@ function Lightbox({ index, onNavigate, onClose, returnFocus }) {
             </figcaption>
           </figure>
 
+          <div className="gallery-lightbox__picker" role="group" aria-label="Pilih bingkai">
+            {frames.map((option, position) => (
+              <button
+                key={option.id}
+                type="button"
+                className="gallery-lightbox__pick"
+                aria-current={position === index ? "true" : undefined}
+                aria-label={`Bingkai ${frameNumber(position)}: ${option.label}`}
+                onClick={() => onNavigate(position)}
+              >
+                {frameNumber(position)}
+              </button>
+            ))}
+          </div>
+
           <nav className="gallery-lightbox__nav" aria-label="Navigasi bingkai">
             <button type="button" className="gallery-lightbox__step" onClick={() => step(-1)}>
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
