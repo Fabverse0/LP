@@ -188,6 +188,26 @@
   text-transform: uppercase;
 }
 
+.journey__read {
+  min-height: 44px;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0 16px;
+  border: 2px solid var(--paper);
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: var(--size-small);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.journey__read:hover {
+  background: var(--paper);
+  color: var(--night);
+}
+
 .journey__sr {
   position: absolute;
   width: 1px;

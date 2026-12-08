@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { journeyDescription, journeyPath, waypoints } from "../content/world.js";
+import { chapters } from "../content/chapters.js";
 import { spelledCount } from "../content/numbers.js";
 import "./JourneyMap.css";
 
@@ -25,7 +26,7 @@ function measureStops(path) {
   });
 }
 
-export default function JourneyMap() {
+export default function JourneyMap({ onOpen }) {
   const figure = useRef(null);
   const route = useRef(null);
   const points = useRef([]);
@@ -82,6 +83,8 @@ export default function JourneyMap() {
       path.style.strokeDashoffset = "";
     };
   }, []);
+
+  const chapterId = (number) => chapters.find((chapter) => chapter.number === number).id;
 
   return (
     <section className="journey" id="journey" aria-labelledby="journey-title">
@@ -143,7 +146,18 @@ export default function JourneyMap() {
               </h3>
               <p className="journey__stop-title">{point.title}</p>
               <p className="journey__stop-note">{point.note}</p>
-              {!point.released && <span className="journey__badge">Segera</span>}
+              {point.released ? (
+                <button
+                  className="journey__read"
+                  type="button"
+                  aria-label={`Baca bab ${point.chapter}: ${point.title}`}
+                  onClick={() => onOpen?.(chapterId(point.chapter))}
+                >
+                  Baca bab
+                </button>
+              ) : (
+                <span className="journey__badge">Segera</span>
+              )}
             </li>
           ))}
         </ol>
