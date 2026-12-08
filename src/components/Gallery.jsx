@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { frameNumber, frames } from "../content/gallery.js";
+import { frameForKey, frameNumber, frames } from "../content/gallery.js";
 import { spelledCount } from "../content/numbers.js";
 import "./Gallery.css";
 
@@ -56,13 +56,10 @@ function Lightbox({ index, onNavigate, onClose, returnFocus }) {
   function onKeyDown(event) {
     // Modified arrows belong to the browser, such as Alt + Left for "back".
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      step(-1);
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      step(1);
-    }
+    const target = frameForKey(event.key, index);
+    if (target === null) return;
+    event.preventDefault();
+    onNavigate(target);
   }
 
   function onPointerDown(event) {

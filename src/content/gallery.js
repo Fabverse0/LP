@@ -71,3 +71,12 @@ export const frames = [
 ];
 
 export const frameNumber = (index) => String(index + 1).padStart(2, "0");
+
+/** Bingkai tujuan untuk sebuah tombol, atau null bila tombol itu bukan navigasi. */
+export function frameForKey(key, index, total = frames.length) {
+  if (key === "ArrowLeft") return (index - 1 + total) % total;
+  if (key === "ArrowRight") return (index + 1) % total;
+  if (key === "Home") return 0;
+  if (key === "End") return total - 1;
+  return null;
+}
