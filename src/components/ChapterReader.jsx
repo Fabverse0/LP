@@ -11,37 +11,21 @@ import {
 } from "../content/chapters.js";
 import { artworkImage } from "../content/artwork.js";
 import { remainingMinutes } from "../content/progress.js";
-import { readReaderTheme, readerThemes, saveReaderTheme } from "../content/preferences.js";
+import {
+  readReaderTheme,
+  readTextSize,
+  readerThemes,
+  saveReaderTheme,
+  stepTextSize,
+  storeTextSize,
+  textSizes,
+} from "../content/preferences.js";
 import "./ChapterReader.css";
 
 const ordinals = ["pertama", "kedua", "ketiga", "keempat", "kelima", "keenam", "ketujuh"];
 
 function ordinal(number) {
   return ordinals[number - 1] ?? `ke-${number}`;
-}
-
-const TEXT_SIZE_KEY = "kage:text-size";
-const textSizes = [
-  { id: "small", label: "Teks kecil", glyph: "A", scale: 0.8 },
-  { id: "medium", label: "Teks sedang", glyph: "A", scale: 1 },
-  { id: "large", label: "Teks besar", glyph: "A", scale: 1.25 },
-];
-
-function readTextSize() {
-  try {
-    const stored = window.localStorage.getItem(TEXT_SIZE_KEY);
-    return textSizes.some((size) => size.id === stored) ? stored : "medium";
-  } catch {
-    return "medium";
-  }
-}
-
-function storeTextSize(size) {
-  try {
-    window.localStorage.setItem(TEXT_SIZE_KEY, size);
-  } catch {
-    // Storage can be unavailable (private mode); the choice simply won't persist.
-  }
 }
 
 function resolveChapterId(id) {
@@ -221,7 +205,22 @@ export default function ChapterReader({
     goTo(destination);
   }
 
+  function changeReadingWithKeys(event) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key.toLowerCase() === "t" && !event.shiftKey) {
+      event.preventDefault();
+      const index = readerThemes.findIndex((option) => option.id === theme);
+      chooseTheme(readerThemes[(index + 1) % readerThemes.length].id);
+      return;
+    }
+    const direction = { "-": -1, "+": 1, "=": 1 }[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    chooseTextSize(stepTextSize(textSize, direction));
+  }
+
   function handleKeyDown(event) {
+    changeReadingWithKeys(event);
     changeChapterWithKeys(event);
     keepFocusInside(event);
   }
@@ -251,7 +250,7 @@ export default function ChapterReader({
       onClose={onClose}
       onKeyDown={handleKeyDown}
       onScroll={scheduleProgress}
-      aria-keyshortcuts="ArrowLeft ArrowRight"
+      aria-keyshortcuts="ArrowLeft ArrowRight - + T"
       onCancel={(event) => {
         event.preventDefault();
         onClose();

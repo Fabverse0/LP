@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { searchGlossary } from "../content/search.js";
 import { glossary } from "../content/world.js";
 import { spelledCount } from "../content/numbers.js";
@@ -7,6 +7,21 @@ import "./Glossary.css";
 export default function Glossary() {
   const [query, setQuery] = useState("");
   const matches = searchGlossary(glossary, query);
+  const field = useRef(null);
+
+  // "/" jumps to the search box, as on many reading sites.
+  useEffect(() => {
+    function onKeyDown(event) {
+      if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.isContentEditable || target.closest("input, textarea, select"))) return;
+      if (document.querySelector("dialog[open]")) return;
+      event.preventDefault();
+      field.current?.focus();
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   return (
     <section className="glossary" id="world" aria-labelledby="glossary-title">
@@ -21,8 +36,11 @@ export default function Glossary() {
 
         <div className="glossary__list">
           <div className="glossary__search">
-            <label htmlFor="glossary-query">Cari kata</label>
+            <label htmlFor="glossary-query">
+              Cari kata <kbd className="glossary__key" aria-hidden="true">/</kbd>
+            </label>
             <input
+              ref={field}
               id="glossary-query"
               type="search"
               autoComplete="off"

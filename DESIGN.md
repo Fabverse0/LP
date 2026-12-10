@@ -40,3 +40,7 @@ Dial: ENERGY 3 / RHYTHM 3 / MOTION 3.
 - Form "Kabari aku" adalah demo dan mengatakannya terang-terangan.
 - Semua gerak berhenti saat `prefers-reduced-motion: reduce`.
 - Tanpa em dash di teks yang tampil.
+
+## Pintasan di pembaca
+
+Di dalam pembaca, `T` berarti tema, bukan lompat ke Tokoh. Pintasan halaman sudah mati saat dialog terbuka, jadi huruf yang sama bisa dipakai ulang tanpa bentrok. Ukuran teks memakai `-` dan `+` agar mirip zoom peramban, tetapi tanpa Ctrl sehingga zoom peramban tetap utuh.

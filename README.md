@@ -36,7 +36,8 @@ pengujian dengan runner bawaan Node (`tests/`, butuh Node 20 atau lebih baru).
 `R` baca bab terakhir, `1` `2` `3` ganti suasana, `←` `→` pindah bab di pembaca,
 `?` tampilkan daftar pintasan.
 
-Lompat antarbagian: `H` awal, `K` kisah, `B` daftar bab, `T` tokoh, `D` dunia, `G` galeri.
+Lompat antarbagian: `H` awal, `K` kisah, `B` daftar bab, `T` tokoh, `D` dunia, `S` papan cerita, `P` perjalanan, `G` galeri, `N` Kabari aku.
+`/` membuka pencarian glosarium. Di pembaca bab: `-` dan `+` mengubah ukuran teks, `T` mengganti tema baca.
 Pintasan tidak aktif saat dialog terbuka atau saat mengetik di kolom isian.
 
 ## Tautan ke bab

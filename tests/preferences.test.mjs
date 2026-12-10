@@ -36,3 +36,12 @@ test("blocked storage falls back to the dark theme", () => {
   assert.equal(readReaderTheme(), "night");
   assert.doesNotThrow(() => saveReaderTheme("paper"));
 });
+
+test("text size steps stop at the smallest and largest size", async () => {
+  const { stepTextSize, textSizes } = await import("../src/content/preferences.js");
+  assert.equal(stepTextSize("medium", 1), "large");
+  assert.equal(stepTextSize("large", 1), "large");
+  assert.equal(stepTextSize("small", -1), "small");
+  assert.equal(stepTextSize("unknown", -1), "small");
+  assert.equal(new Set(textSizes.map((size) => size.id)).size, textSizes.length);
+});

@@ -14,7 +14,10 @@ export const jumpTargets = [
   { key: "b", id: "chapters", label: "Ke daftar bab" },
   { key: "t", id: "characters", label: "Ke bagian Tokoh" },
   { key: "d", id: "world", label: "Ke bagian Dunia" },
+  { key: "s", id: "storyboard", label: "Ke papan cerita" },
+  { key: "p", id: "journey", label: "Ke peta Perjalanan" },
   { key: "g", id: "gallery", label: "Ke galeri Bingkai" },
+  { key: "n", id: "join", label: "Ke formulir Kabari aku" },
 ];
 
 export const jumpKeys = Object.fromEntries(jumpTargets.map((target) => [target.key, target.id]));
@@ -25,8 +28,11 @@ export const shortcuts = [
   { keys: ["2"], label: "Suasana sisa bara" },
   { keys: ["3"], label: "Suasana malam" },
   ...jumpTargets.map((target) => ({ keys: [target.key.toUpperCase()], label: target.label })),
+  { keys: ["/"], label: "Cari di glosarium" },
   { keys: ["←", "→"], label: "Bab sebelumnya / berikutnya di pembaca" },
   { keys: ["←", "→"], label: "Bingkai sebelumnya / berikutnya di galeri" },
   { keys: ["Home", "End"], label: "Bingkai pertama / terakhir di galeri" },
+  { keys: ["−", "+"], label: "Teks lebih kecil / besar di pembaca" },
+  { keys: ["T"], label: "Ganti tema baca Gelap / Kertas" },
   { keys: ["?"], label: "Tampilkan pintasan ini" },
 ];
