@@ -16,3 +16,16 @@ test("the help dialog lists every jump key", () => {
   const listed = shortcuts.flatMap((shortcut) => shortcut.keys);
   for (const target of jumpTargets) assert.ok(listed.includes(target.key.toUpperCase()));
 });
+
+test("every jump key lands on an element the page renders", async () => {
+  const { readdirSync, readFileSync } = await import("node:fs");
+  const folder = new URL("../src/components/", import.meta.url);
+  const sources = [readFileSync(new URL("../src/App.jsx", import.meta.url), "utf8")];
+  for (const name of readdirSync(folder)) {
+    if (name.endsWith(".jsx")) sources.push(readFileSync(new URL(name, folder), "utf8"));
+  }
+  const text = sources.join("\n");
+  for (const target of jumpTargets) {
+    assert.ok(text.includes(`id="${target.id}"`), `no element with id ${target.id}`);
+  }
+});
