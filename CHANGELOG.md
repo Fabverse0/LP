@@ -1,5 +1,12 @@
 # Catatan perubahan
 
+## Putaran 17
+
+- Pintasan lompat baru: `S` papan cerita, `P` perjalanan, `N` Kabari aku.
+- `/` membuka pencarian glosarium, dengan petunjuk tombol di labelnya.
+- Pembaca bab: `-` dan `+` mengubah ukuran teks, `T` mengganti tema baca.
+- Ukuran teks pindah ke `preferences.js` dan diuji; setiap pintasan lompat diuji menuju elemen yang benar-benar ada.
+
 ## Putaran 16
 
 - Di ponsel kecil, formulir "Kabari aku", larik gerhana, serta judul daftar bab dan galeri tidak lagi melewati layar.
