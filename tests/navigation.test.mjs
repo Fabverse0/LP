@@ -29,3 +29,9 @@ test("every jump key lands on an element the page renders", async () => {
     assert.ok(text.includes(`id="${target.id}"`), `no element with id ${target.id}`);
   }
 });
+
+test("the help dialog lists each shortcut once, with a label", () => {
+  const entries = shortcuts.map((shortcut) => `${shortcut.keys.join("+")}:${shortcut.label}`);
+  assert.equal(new Set(entries).size, entries.length);
+  for (const shortcut of shortcuts) assert.ok(shortcut.label && shortcut.keys.length > 0);
+});
