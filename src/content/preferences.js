@@ -48,3 +48,10 @@ export function storeTextSize(size) {
     // Storage can be unavailable (private mode); the choice simply won't persist.
   }
 }
+
+/** The next size up (1) or down (-1), stopping at either end. */
+export function stepTextSize(id, direction) {
+  const index = textSizes.findIndex((size) => size.id === id);
+  const from = index === -1 ? 1 : index;
+  return textSizes[Math.min(textSizes.length - 1, Math.max(0, from + direction))].id;
+}
