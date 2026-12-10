@@ -16,6 +16,7 @@ import {
   readTextSize,
   readerThemes,
   saveReaderTheme,
+  stepTextSize,
   storeTextSize,
   textSizes,
 } from "../content/preferences.js";
@@ -204,7 +205,16 @@ export default function ChapterReader({
     goTo(destination);
   }
 
+  function changeReadingWithKeys(event) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const direction = { "-": -1, "+": 1, "=": 1 }[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    chooseTextSize(stepTextSize(textSize, direction));
+  }
+
   function handleKeyDown(event) {
+    changeReadingWithKeys(event);
     changeChapterWithKeys(event);
     keepFocusInside(event);
   }
