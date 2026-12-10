@@ -17,6 +17,7 @@ export const jumpTargets = [
   { key: "s", id: "storyboard", label: "Ke papan cerita" },
   { key: "p", id: "journey", label: "Ke peta Perjalanan" },
   { key: "g", id: "gallery", label: "Ke galeri Bingkai" },
+  { key: "n", id: "join", label: "Ke formulir Kabari aku" },
 ];
 
 export const jumpKeys = Object.fromEntries(jumpTargets.map((target) => [target.key, target.id]));
