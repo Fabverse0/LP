@@ -24,3 +24,27 @@ export function saveReaderTheme(id) {
     // Storage may be blocked; the choice then lasts for this visit only.
   }
 }
+
+export const TEXT_SIZE_KEY = "kage:text-size";
+export const textSizes = [
+  { id: "small", label: "Teks kecil", glyph: "A", scale: 0.8 },
+  { id: "medium", label: "Teks sedang", glyph: "A", scale: 1 },
+  { id: "large", label: "Teks besar", glyph: "A", scale: 1.25 },
+];
+
+export function readTextSize() {
+  try {
+    const stored = window.localStorage.getItem(TEXT_SIZE_KEY);
+    return textSizes.some((size) => size.id === stored) ? stored : "medium";
+  } catch {
+    return "medium";
+  }
+}
+
+export function storeTextSize(size) {
+  try {
+    window.localStorage.setItem(TEXT_SIZE_KEY, size);
+  } catch {
+    // Storage can be unavailable (private mode); the choice simply won't persist.
+  }
+}
