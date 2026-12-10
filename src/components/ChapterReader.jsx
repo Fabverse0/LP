@@ -207,6 +207,12 @@ export default function ChapterReader({
 
   function changeReadingWithKeys(event) {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key.toLowerCase() === "t" && !event.shiftKey) {
+      event.preventDefault();
+      const index = readerThemes.findIndex((option) => option.id === theme);
+      chooseTheme(readerThemes[(index + 1) % readerThemes.length].id);
+      return;
+    }
     const direction = { "-": -1, "+": 1, "=": 1 }[event.key];
     if (!direction) return;
     event.preventDefault();
@@ -244,7 +250,7 @@ export default function ChapterReader({
       onClose={onClose}
       onKeyDown={handleKeyDown}
       onScroll={scheduleProgress}
-      aria-keyshortcuts="ArrowLeft ArrowRight"
+      aria-keyshortcuts="ArrowLeft ArrowRight - + T"
       onCancel={(event) => {
         event.preventDefault();
         onClose();
