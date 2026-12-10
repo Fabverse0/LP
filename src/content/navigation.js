@@ -14,6 +14,7 @@ export const jumpTargets = [
   { key: "b", id: "chapters", label: "Ke daftar bab" },
   { key: "t", id: "characters", label: "Ke bagian Tokoh" },
   { key: "d", id: "world", label: "Ke bagian Dunia" },
+  { key: "p", id: "journey", label: "Ke peta Perjalanan" },
   { key: "g", id: "gallery", label: "Ke galeri Bingkai" },
 ];
 
