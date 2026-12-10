@@ -28,6 +28,7 @@ export const shortcuts = [
   { keys: ["2"], label: "Suasana sisa bara" },
   { keys: ["3"], label: "Suasana malam" },
   ...jumpTargets.map((target) => ({ keys: [target.key.toUpperCase()], label: target.label })),
+  { keys: ["/"], label: "Cari di glosarium" },
   { keys: ["←", "→"], label: "Bab sebelumnya / berikutnya di pembaca" },
   { keys: ["←", "→"], label: "Bingkai sebelumnya / berikutnya di galeri" },
   { keys: ["Home", "End"], label: "Bingkai pertama / terakhir di galeri" },
