@@ -36,7 +36,9 @@ export default function Glossary() {
 
         <div className="glossary__list">
           <div className="glossary__search">
-            <label htmlFor="glossary-query">Cari kata</label>
+            <label htmlFor="glossary-query">
+              Cari kata <kbd className="glossary__key" aria-hidden="true">/</kbd>
+            </label>
             <input
               ref={field}
               id="glossary-query"

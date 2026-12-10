@@ -298,3 +298,17 @@
 .glossary__empty button:hover {
   background: var(--pink-paper);
 }
+
+.glossary__key {
+  margin-left: 0.4em;
+  padding: 0 0.4em;
+  border: 1px solid currentColor;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+@media (hover: none) {
+  .glossary__key {
+    display: none;
+  }
+}
