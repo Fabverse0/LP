@@ -10,6 +10,7 @@ import {
   saveScroll,
 } from "../content/chapters.js";
 import { artworkImage } from "../content/artwork.js";
+import { copyText } from "../content/clipboard.js";
 import { LINK_KINDS, linkHash } from "../content/links.js";
 import { remainingMinutes } from "../content/progress.js";
 import {
@@ -166,13 +167,8 @@ export default function ChapterReader({
   async function copyChapterLink() {
     const { origin, pathname } = window.location;
     const link = `${origin}${pathname}${linkHash(LINK_KINDS.read, currentId)}`;
-    try {
-      await navigator.clipboard.writeText(link);
-      setCopyNote("Tautan disalin.");
-    } catch {
-      // Clipboard access can be refused; show the link so it can be copied by hand.
-      setCopyNote(link);
-    }
+    // If every way of copying is refused, show the link so it can be copied by hand.
+    setCopyNote((await copyText(link)) ? "Tautan disalin." : link);
   }
 
   function chooseTextSize(size) {
