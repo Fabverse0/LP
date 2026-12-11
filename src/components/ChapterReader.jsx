@@ -213,7 +213,13 @@ export default function ChapterReader({
     const direction = { "-": -1, "+": 1, "=": 1 }[event.key];
     if (!direction) return;
     event.preventDefault();
-    chooseTextSize(stepTextSize(textSize, direction));
+    // Read the size from state, so presses faster than a render still add up.
+    setTextSize((current) => {
+      const size = stepTextSize(current, direction);
+      storeTextSize(size);
+      return size;
+    });
+    scheduleProgress();
   }
 
   function handleKeyDown(event) {
