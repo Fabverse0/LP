@@ -1,6 +1,7 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { characters } from "../content/world.js";
 import { artworkByPath } from "../content/artwork.js";
+import { LINK_KINDS, readHash } from "../content/links.js";
 import { spelledCount } from "../content/numbers.js";
 import "./Characters.css";
 
@@ -9,6 +10,19 @@ const KEY_STEPS = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
 export default function Characters() {
   const [activeId, setActiveId] = useState(characters[0].id);
   const tabs = useRef([]);
+
+  // A shared link like /#tokoh/ishida shows that person.
+  useEffect(() => {
+    function selectFromHash() {
+      const id = readHash(window.location.hash, LINK_KINDS.character);
+      if (!characters.some((person) => person.id === id)) return;
+      setActiveId(id);
+      document.getElementById("characters")?.scrollIntoView();
+    }
+    selectFromHash();
+    window.addEventListener("hashchange", selectFromHash);
+    return () => window.removeEventListener("hashchange", selectFromHash);
+  }, []);
 
   function handleKeyDown(event) {
     const current = characters.findIndex((person) => person.id === activeId);
