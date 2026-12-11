@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { characters } from "../content/world.js";
 import { artworkByPath } from "../content/artwork.js";
-import { LINK_KINDS, readHash } from "../content/links.js";
+import { LINK_KINDS, addressWith, linkHash, readHash } from "../content/links.js";
 import { spelledCount } from "../content/numbers.js";
 import "./Characters.css";
 
@@ -24,6 +24,12 @@ export default function Characters() {
     return () => window.removeEventListener("hashchange", selectFromHash);
   }, []);
 
+  // Choosing a person puts them in the address, without scrolling the page.
+  function choose(id) {
+    setActiveId(id);
+    window.history.replaceState(null, "", addressWith(linkHash(LINK_KINDS.character, id)));
+  }
+
   function handleKeyDown(event) {
     const current = characters.findIndex((person) => person.id === activeId);
     let next = null;
@@ -38,7 +44,7 @@ export default function Characters() {
 
     if (next === null) return;
     event.preventDefault();
-    setActiveId(characters[next].id);
+    choose(characters[next].id);
     tabs.current[next]?.focus();
   }
 
@@ -68,7 +74,7 @@ export default function Characters() {
                 aria-controls={`character-panel-${person.id}`}
                 tabIndex={selected ? 0 : -1}
                 className={`characters__tab${selected ? " is-active" : ""}`}
-                onClick={() => setActiveId(person.id)}
+                onClick={() => choose(person.id)}
               >
                 <span className="characters__tab-index" aria-hidden="true">
                   {String(index + 1).padStart(2, "0")}
