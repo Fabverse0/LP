@@ -206,8 +206,12 @@ export default function ChapterReader({
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key.toLowerCase() === "t" && !event.shiftKey) {
       event.preventDefault();
-      const index = readerThemes.findIndex((option) => option.id === theme);
-      chooseTheme(readerThemes[(index + 1) % readerThemes.length].id);
+      setTheme((current) => {
+        const index = readerThemes.findIndex((option) => option.id === current);
+        const next = readerThemes[(index + 1) % readerThemes.length].id;
+        saveReaderTheme(next);
+        return next;
+      });
       return;
     }
     const direction = { "-": -1, "+": 1, "=": 1 }[event.key];
