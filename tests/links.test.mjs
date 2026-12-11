@@ -15,3 +15,13 @@ test("a link of another kind, or a broken one, gives null", () => {
   assert.equal(readHash("", LINK_KINDS.read), null);
   assert.equal(readHash(undefined, LINK_KINDS.read), null);
 });
+
+test("every frame, person, and chapter id survives a round trip through a link", async () => {
+  const { frames } = await import("../src/content/gallery.js");
+  const { characters } = await import("../src/content/world.js");
+  const { chapters } = await import("../src/content/chapters.js");
+  const groups = [[LINK_KINDS.frame, frames], [LINK_KINDS.character, characters], [LINK_KINDS.read, chapters]];
+  for (const [kind, items] of groups) {
+    for (const item of items) assert.equal(readHash(linkHash(kind, item.id), kind), item.id);
+  }
+});
