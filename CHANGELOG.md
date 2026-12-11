@@ -1,5 +1,12 @@
 # Catatan perubahan
 
+## Putaran 18
+
+- Tautan langsung ke bingkai galeri (`#bingkai/<id>`) dan tokoh (`#tokoh/<id>`), dengan tombol salin di lightbox dan panel tokoh.
+- Satu modul `links.js` membaca dan membuat semua tautan, termasuk `#baca/<id>`; diuji untuk semua id.
+- Penyalinan teks dipusatkan di `clipboard.js`; tautan bab kini ikut cadangan textarea.
+- Tombol `-`, `+`, dan `T` yang ditekan cepat di pembaca kini selalu dihitung.
+
 ## Putaran 17
 
 - Pintasan lompat baru: `S` papan cerita, `P` perjalanan, `N` Kabari aku.
