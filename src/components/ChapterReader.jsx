@@ -10,6 +10,7 @@ import {
   saveScroll,
 } from "../content/chapters.js";
 import { artworkImage } from "../content/artwork.js";
+import { LINK_KINDS, linkHash } from "../content/links.js";
 import { remainingMinutes } from "../content/progress.js";
 import {
   readReaderTheme,
@@ -164,7 +165,7 @@ export default function ChapterReader({
 
   async function copyChapterLink() {
     const { origin, pathname } = window.location;
-    const link = `${origin}${pathname}#baca/${currentId}`;
+    const link = `${origin}${pathname}${linkHash(LINK_KINDS.read, currentId)}`;
     try {
       await navigator.clipboard.writeText(link);
       setCopyNote("Tautan disalin.");
