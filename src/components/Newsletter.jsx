@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { copyText } from "../content/clipboard.js";
 import { validateEmail } from "../content/email.js";
 import "./Newsletter.css";
 
@@ -30,35 +31,6 @@ function clearSubscription() {
     window.localStorage.removeItem(STORAGE_KEY);
   } catch {
     // Nothing stored, nothing to clear.
-  }
-}
-
-function copyWithTextarea(text) {
-  const previousFocus = document.activeElement;
-  const area = document.createElement("textarea");
-  area.value = text;
-  area.setAttribute("readonly", "");
-  area.style.position = "fixed";
-  area.style.opacity = "0";
-  document.body.append(area);
-  area.select();
-  let ok = false;
-  try {
-    ok = document.execCommand("copy");
-  } catch {
-    ok = false;
-  }
-  area.remove();
-  previousFocus?.focus?.({ preventScroll: true });
-  return ok;
-}
-
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    return copyWithTextarea(text);
   }
 }
 

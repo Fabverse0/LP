@@ -1,6 +1,8 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { characters } from "../content/world.js";
 import { artworkByPath } from "../content/artwork.js";
+import { copyText } from "../content/clipboard.js";
+import { LINK_KINDS, addressWith, linkHash, readHash } from "../content/links.js";
 import { spelledCount } from "../content/numbers.js";
 import "./Characters.css";
 
@@ -9,6 +11,33 @@ const KEY_STEPS = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
 export default function Characters() {
   const [activeId, setActiveId] = useState(characters[0].id);
   const tabs = useRef([]);
+
+  // A shared link like /#tokoh/ishida shows that person.
+  useEffect(() => {
+    function selectFromHash() {
+      const id = readHash(window.location.hash, LINK_KINDS.character);
+      if (!characters.some((person) => person.id === id)) return;
+      setActiveId(id);
+      document.getElementById("characters")?.scrollIntoView();
+    }
+    selectFromHash();
+    window.addEventListener("hashchange", selectFromHash);
+    return () => window.removeEventListener("hashchange", selectFromHash);
+  }, []);
+
+  const [linkNote, setLinkNote] = useState("");
+
+  async function copyPersonLink(person) {
+    const link = `${window.location.origin}${window.location.pathname}${linkHash(LINK_KINDS.character, person.id)}`;
+    setLinkNote((await copyText(link)) ? `Tautan ${person.name} disalin.` : link);
+  }
+
+  // Choosing a person puts them in the address, without scrolling the page.
+  function choose(id) {
+    setActiveId(id);
+    setLinkNote("");
+    window.history.replaceState(null, "", addressWith(linkHash(LINK_KINDS.character, id)));
+  }
 
   function handleKeyDown(event) {
     const current = characters.findIndex((person) => person.id === activeId);
@@ -24,7 +53,7 @@ export default function Characters() {
 
     if (next === null) return;
     event.preventDefault();
-    setActiveId(characters[next].id);
+    choose(characters[next].id);
     tabs.current[next]?.focus();
   }
 
@@ -54,7 +83,7 @@ export default function Characters() {
                 aria-controls={`character-panel-${person.id}`}
                 tabIndex={selected ? 0 : -1}
                 className={`characters__tab${selected ? " is-active" : ""}`}
-                onClick={() => setActiveId(person.id)}
+                onClick={() => choose(person.id)}
               >
                 <span className="characters__tab-index" aria-hidden="true">
                   {String(index + 1).padStart(2, "0")}
@@ -107,6 +136,12 @@ export default function Characters() {
                   <blockquote className="characters__quote">
                     <p>“{person.quote}”</p>
                   </blockquote>
+                  <div className="characters__share">
+                    <button className="characters__link" type="button" onClick={() => copyPersonLink(person)}>
+                      Salin tautan tokoh
+                    </button>
+                    {selected && <p className="characters__link-note" role="status">{linkNote}</p>}
+                  </div>
                 </div>
               </article>
             );

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
+import { LINK_KINDS, addressWith, linkHash, readHash } from "./content/links.js";
 import HeroScene from "./components/HeroScene.jsx";
 import ChapterReader from "./components/ChapterReader.jsx";
 import Characters from "./components/Characters.jsx";
@@ -207,14 +208,12 @@ function useThemeColor(hour) {
 
 const totalMinutes = availableChapters.reduce((sum, chapter) => sum + readingMinutes(chapter), 0);
 
-const READ_HASH = /^#baca\/([a-z0-9-]+)$/;
-
 function useChapterLink(readerOpen, chapterId, openChapter) {
   // A shared link like /#baca/sungai-yang-sama opens that chapter on arrival.
   useEffect(() => {
     function openFromHash() {
-      const match = window.location.hash.match(READ_HASH);
-      const chapter = match ? getChapter(match[1]) : null;
+      const id = readHash(window.location.hash, LINK_KINDS.read);
+      const chapter = id ? getChapter(id) : null;
       if (chapter?.status === "available") openChapter(chapter.id);
     }
 
@@ -228,10 +227,9 @@ function useChapterLink(readerOpen, chapterId, openChapter) {
     if (!readerOpen) return undefined;
     const chapter = getChapter(chapterId ?? "jalan-tanpa-tuan");
     if (!chapter) return undefined;
-    const { pathname, search } = window.location;
-    window.history.replaceState(null, "", `${pathname}${search}#baca/${chapter.id}`);
+    window.history.replaceState(null, "", addressWith(linkHash(LINK_KINDS.read, chapter.id)));
     return () => {
-      window.history.replaceState(null, "", `${pathname}${search}`);
+      window.history.replaceState(null, "", addressWith(""));
     };
   }, [readerOpen, chapterId]);
 }

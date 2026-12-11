@@ -195,6 +195,36 @@
   line-height: 1.35;
 }
 
+.characters__share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.characters__link {
+  min-height: 44px;
+  padding: 0;
+  border-bottom: 2px solid currentColor;
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: var(--size-small);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.characters__link:hover {
+  color: var(--pink-paper);
+}
+
+.characters__link-note {
+  min-width: 0;
+  font-size: var(--size-small);
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 1080px) {
   .characters__portrait {
     grid-column: 1 / -1;

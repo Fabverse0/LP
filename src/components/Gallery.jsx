@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { frameForKey, frameNumber, frames } from "../content/gallery.js";
+import { copyText } from "../content/clipboard.js";
+import { LINK_KINDS, addressWith, linkHash, readHash } from "../content/links.js";
 import { spelledCount } from "../content/numbers.js";
 import "./Gallery.css";
 
@@ -30,6 +32,14 @@ function Lightbox({ index, onNavigate, onClose, returnFocus }) {
   const swipe = useRef(null);
   const isOpen = index !== null;
   const frame = isOpen ? frames[index] : null;
+  const [linkNote, setLinkNote] = useState("");
+
+  useEffect(() => setLinkNote(""), [index]);
+
+  async function copyFrameLink() {
+    const link = `${window.location.origin}${window.location.pathname}${linkHash(LINK_KINDS.frame, frame.id)}`;
+    setLinkNote((await copyText(link)) ? "Tautan bingkai disalin." : link);
+  }
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -133,6 +143,12 @@ function Lightbox({ index, onNavigate, onClose, returnFocus }) {
               <span className="gallery__number">{frame.label}</span>
               <span>{frame.caption}</span>
             </figcaption>
+            <div className="gallery-lightbox__share">
+              <button className="gallery-lightbox__link" type="button" onClick={copyFrameLink}>
+                Salin tautan bingkai
+              </button>
+              <p className="gallery-lightbox__link-note" role="status">{linkNote}</p>
+            </div>
           </figure>
 
           <div className="gallery-lightbox__picker" role="group" aria-label="Pilih bingkai">
@@ -173,6 +189,27 @@ function Lightbox({ index, onNavigate, onClose, returnFocus }) {
 export default function Gallery() {
   const [openIndex, setOpenIndex] = useState(null);
   const opener = useRef(null);
+
+  // A shared link like /#bingkai/gunung opens that frame.
+  useEffect(() => {
+    function openFromHash() {
+      const id = readHash(window.location.hash, LINK_KINDS.frame);
+      const index = frames.findIndex((frame) => frame.id === id);
+      if (index !== -1) setOpenIndex(index);
+    }
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, []);
+
+  // The address follows the open frame, and loses it again on close.
+  useEffect(() => {
+    if (openIndex !== null) {
+      window.history.replaceState(null, "", addressWith(linkHash(LINK_KINDS.frame, frames[openIndex].id)));
+    } else if (readHash(window.location.hash, LINK_KINDS.frame)) {
+      window.history.replaceState(null, "", addressWith(""));
+    }
+  }, [openIndex]);
 
   return (
     <section id="gallery" className="gallery" aria-labelledby="gallery-title">

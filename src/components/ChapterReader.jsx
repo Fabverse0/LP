@@ -10,6 +10,8 @@ import {
   saveScroll,
 } from "../content/chapters.js";
 import { artworkImage } from "../content/artwork.js";
+import { copyText } from "../content/clipboard.js";
+import { LINK_KINDS, linkHash } from "../content/links.js";
 import { remainingMinutes } from "../content/progress.js";
 import {
   readReaderTheme,
@@ -164,14 +166,9 @@ export default function ChapterReader({
 
   async function copyChapterLink() {
     const { origin, pathname } = window.location;
-    const link = `${origin}${pathname}#baca/${currentId}`;
-    try {
-      await navigator.clipboard.writeText(link);
-      setCopyNote("Tautan disalin.");
-    } catch {
-      // Clipboard access can be refused; show the link so it can be copied by hand.
-      setCopyNote(link);
-    }
+    const link = `${origin}${pathname}${linkHash(LINK_KINDS.read, currentId)}`;
+    // If every way of copying is refused, show the link so it can be copied by hand.
+    setCopyNote((await copyText(link)) ? "Tautan disalin." : link);
   }
 
   function chooseTextSize(size) {
@@ -209,14 +206,24 @@ export default function ChapterReader({
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key.toLowerCase() === "t" && !event.shiftKey) {
       event.preventDefault();
-      const index = readerThemes.findIndex((option) => option.id === theme);
-      chooseTheme(readerThemes[(index + 1) % readerThemes.length].id);
+      setTheme((current) => {
+        const index = readerThemes.findIndex((option) => option.id === current);
+        const next = readerThemes[(index + 1) % readerThemes.length].id;
+        saveReaderTheme(next);
+        return next;
+      });
       return;
     }
     const direction = { "-": -1, "+": 1, "=": 1 }[event.key];
     if (!direction) return;
     event.preventDefault();
-    chooseTextSize(stepTextSize(textSize, direction));
+    // Read the size from state, so presses faster than a render still add up.
+    setTextSize((current) => {
+      const size = stepTextSize(current, direction);
+      storeTextSize(size);
+      return size;
+    });
+    scheduleProgress();
   }
 
   function handleKeyDown(event) {
