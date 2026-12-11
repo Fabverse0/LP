@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { frameForKey, frameNumber, frames } from "../content/gallery.js";
-import { LINK_KINDS, readHash } from "../content/links.js";
+import { LINK_KINDS, addressWith, linkHash, readHash } from "../content/links.js";
 import { spelledCount } from "../content/numbers.js";
 import "./Gallery.css";
 
@@ -186,6 +186,15 @@ export default function Gallery() {
     window.addEventListener("hashchange", openFromHash);
     return () => window.removeEventListener("hashchange", openFromHash);
   }, []);
+
+  // The address follows the open frame, and loses it again on close.
+  useEffect(() => {
+    if (openIndex !== null) {
+      window.history.replaceState(null, "", addressWith(linkHash(LINK_KINDS.frame, frames[openIndex].id)));
+    } else if (readHash(window.location.hash, LINK_KINDS.frame)) {
+      window.history.replaceState(null, "", addressWith(""));
+    }
+  }, [openIndex]);
 
   return (
     <section id="gallery" className="gallery" aria-labelledby="gallery-title">
