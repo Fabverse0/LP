@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { characters } from "../content/world.js";
 import { artworkByPath } from "../content/artwork.js";
+import { copyText } from "../content/clipboard.js";
 import { LINK_KINDS, addressWith, linkHash, readHash } from "../content/links.js";
 import { spelledCount } from "../content/numbers.js";
 import "./Characters.css";
@@ -24,9 +25,17 @@ export default function Characters() {
     return () => window.removeEventListener("hashchange", selectFromHash);
   }, []);
 
+  const [linkNote, setLinkNote] = useState("");
+
+  async function copyPersonLink(person) {
+    const link = `${window.location.origin}${window.location.pathname}${linkHash(LINK_KINDS.character, person.id)}`;
+    setLinkNote((await copyText(link)) ? `Tautan ${person.name} disalin.` : link);
+  }
+
   // Choosing a person puts them in the address, without scrolling the page.
   function choose(id) {
     setActiveId(id);
+    setLinkNote("");
     window.history.replaceState(null, "", addressWith(linkHash(LINK_KINDS.character, id)));
   }
 
@@ -127,6 +136,12 @@ export default function Characters() {
                   <blockquote className="characters__quote">
                     <p>“{person.quote}”</p>
                   </blockquote>
+                  <div className="characters__share">
+                    <button className="characters__link" type="button" onClick={() => copyPersonLink(person)}>
+                      Salin tautan tokoh
+                    </button>
+                    {selected && <p className="characters__link-note" role="status">{linkNote}</p>}
+                  </div>
                 </div>
               </article>
             );
