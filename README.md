@@ -31,6 +31,14 @@ pengujian dengan runner bawaan Node (`tests/`, butuh Node 20 atau lebih baru).
 | Kabari aku | `#join` | Form demo, hanya tersimpan di perangkat |
 | Bingkai | `#gallery` | Galeri dengan lightbox: panah, usap, Home/End, dan pemilih nomor bingkai |
 
+## Tautan langsung
+
+- `#baca/<bab>` membuka pembaca di bab itu, misalnya `#baca/sungai-yang-sama`.
+- `#bingkai/<bingkai>` membuka galeri di bingkai itu, misalnya `#bingkai/gunung`.
+- `#tokoh/<tokoh>` memilih tokoh itu, misalnya `#tokoh/ishida`.
+
+Pembaca, lightbox, dan daftar tokoh punya tombol untuk menyalin tautan ini.
+
 ## Pintasan keyboard
 
 `R` baca bab terakhir, `1` `2` `3` ganti suasana, `←` `→` pindah bab di pembaca,
