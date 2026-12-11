@@ -25,3 +25,9 @@ test("every frame, person, and chapter id survives a round trip through a link",
     for (const item of items) assert.equal(readHash(linkHash(kind, item.id), kind), item.id);
   }
 });
+
+test("link kinds never shadow a section the jump keys point at", async () => {
+  const { jumpTargets } = await import("../src/content/navigation.js");
+  const sections = new Set(jumpTargets.map((target) => target.id));
+  for (const kind of Object.values(LINK_KINDS)) assert.ok(!sections.has(kind), kind);
+});
