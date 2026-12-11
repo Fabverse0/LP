@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { frameForKey, frameNumber, frames } from "../content/gallery.js";
+import { copyText } from "../content/clipboard.js";
 import { LINK_KINDS, addressWith, linkHash, readHash } from "../content/links.js";
 import { spelledCount } from "../content/numbers.js";
 import "./Gallery.css";
@@ -31,6 +32,14 @@ function Lightbox({ index, onNavigate, onClose, returnFocus }) {
   const swipe = useRef(null);
   const isOpen = index !== null;
   const frame = isOpen ? frames[index] : null;
+  const [linkNote, setLinkNote] = useState("");
+
+  useEffect(() => setLinkNote(""), [index]);
+
+  async function copyFrameLink() {
+    const link = `${window.location.origin}${window.location.pathname}${linkHash(LINK_KINDS.frame, frame.id)}`;
+    setLinkNote((await copyText(link)) ? "Tautan bingkai disalin." : link);
+  }
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -134,6 +143,12 @@ function Lightbox({ index, onNavigate, onClose, returnFocus }) {
               <span className="gallery__number">{frame.label}</span>
               <span>{frame.caption}</span>
             </figcaption>
+            <div className="gallery-lightbox__share">
+              <button className="gallery-lightbox__link" type="button" onClick={copyFrameLink}>
+                Salin tautan bingkai
+              </button>
+              <p className="gallery-lightbox__link-note" role="status">{linkNote}</p>
+            </div>
           </figure>
 
           <div className="gallery-lightbox__picker" role="group" aria-label="Pilih bingkai">
