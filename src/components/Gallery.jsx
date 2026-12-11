@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { frameForKey, frameNumber, frames } from "../content/gallery.js";
+import { LINK_KINDS, readHash } from "../content/links.js";
 import { spelledCount } from "../content/numbers.js";
 import "./Gallery.css";
 
@@ -173,6 +174,18 @@ function Lightbox({ index, onNavigate, onClose, returnFocus }) {
 export default function Gallery() {
   const [openIndex, setOpenIndex] = useState(null);
   const opener = useRef(null);
+
+  // A shared link like /#bingkai/gunung opens that frame.
+  useEffect(() => {
+    function openFromHash() {
+      const id = readHash(window.location.hash, LINK_KINDS.frame);
+      const index = frames.findIndex((frame) => frame.id === id);
+      if (index !== -1) setOpenIndex(index);
+    }
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, []);
 
   return (
     <section id="gallery" className="gallery" aria-labelledby="gallery-title">
