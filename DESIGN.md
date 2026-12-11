@@ -44,3 +44,7 @@ Dial: ENERGY 3 / RHYTHM 3 / MOTION 3.
 ## Pintasan di pembaca
 
 Di dalam pembaca, `T` berarti tema, bukan lompat ke Tokoh. Pintasan halaman sudah mati saat dialog terbuka, jadi huruf yang sama bisa dipakai ulang tanpa bentrok. Ukuran teks memakai `-` dan `+` agar mirip zoom peramban, tetapi tanpa Ctrl sehingga zoom peramban tetap utuh.
+
+## Tautan di alamat
+
+Alamat diganti dengan `history.replaceState`, bukan dengan menulis `location.hash`. Cara ini tidak menambah riwayat untuk tiap bingkai atau tokoh, dan tidak memicu lompatan gulir. Tombol Kembali tetap membawa pembaca keluar dari halaman, bukan menelusuri setiap bingkai yang pernah dibuka.
