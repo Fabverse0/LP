@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { LINK_KINDS, readHash } from "../content/links.js";
 import { searchGlossary } from "../content/search.js";
 import { glossary } from "../content/world.js";
 import { spelledCount } from "../content/numbers.js";
@@ -22,6 +23,30 @@ export default function Glossary() {
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
+
+  // A shared link like /#kata/lentera opens that word, even if a search hides it.
+  const [target, setTarget] = useState(null);
+
+  useEffect(() => {
+    function readTarget() {
+      const id = readHash(window.location.hash, LINK_KINDS.word);
+      if (!glossary.some((entry) => entry.id === id)) return;
+      setQuery("");
+      setTarget(id);
+    }
+    readTarget();
+    window.addEventListener("hashchange", readTarget);
+    return () => window.removeEventListener("hashchange", readTarget);
+  }, []);
+
+  useEffect(() => {
+    if (!target) return;
+    const item = document.getElementById(`kata-${target}`);
+    if (!item) return;
+    item.open = true;
+    item.scrollIntoView();
+    setTarget(null);
+  }, [target]);
 
   return (
     <section className="glossary" id="world" aria-labelledby="glossary-title">
@@ -70,7 +95,7 @@ export default function Glossary() {
           )}
 
           {matches.map((entry) => (
-            <details className="glossary__item" key={entry.id} name="kage-glossary">
+            <details className="glossary__item" id={`kata-${entry.id}`} key={entry.id} name="kage-glossary">
               <summary className="glossary__summary">
                 <span className="glossary__index" aria-hidden="true">
                   {String(glossary.indexOf(entry) + 1).padStart(2, "0")}
