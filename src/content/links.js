@@ -1,5 +1,5 @@
-// Tautan dalam alamat: #baca/<bab>, #bingkai/<bingkai>, #tokoh/<tokoh>.
-export const LINK_KINDS = { read: "baca", frame: "bingkai", character: "tokoh" };
+// Tautan dalam alamat: #baca/<bab>, #bingkai/<bingkai>, #tokoh/<tokoh>, #kata/<istilah>.
+export const LINK_KINDS = { read: "baca", frame: "bingkai", character: "tokoh", word: "kata" };
 
 const LINK = /^#([a-z]+)\/([a-z0-9-]+)$/;
 
