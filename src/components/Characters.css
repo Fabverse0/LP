@@ -273,3 +273,9 @@
     transform: none;
   }
 }
+
+@media print {
+  .characters__share {
+    display: none;
+  }
+}
