@@ -36,8 +36,9 @@ pengujian dengan runner bawaan Node (`tests/`, butuh Node 20 atau lebih baru).
 - `#baca/<bab>` membuka pembaca di bab itu, misalnya `#baca/sungai-yang-sama`.
 - `#bingkai/<bingkai>` membuka galeri di bingkai itu, misalnya `#bingkai/gunung`.
 - `#tokoh/<tokoh>` memilih tokoh itu, misalnya `#tokoh/ishida`.
+- `#kata/<istilah>` membuka kata itu di glosarium, misalnya `#kata/lentera`.
 
-Pembaca, lightbox, dan daftar tokoh punya tombol untuk menyalin tautan ini.
+Pembaca, lightbox, daftar tokoh, dan glosarium punya tombol untuk menyalin tautan ini.
 
 ## Pintasan keyboard
 
