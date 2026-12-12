@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { LINK_KINDS, readHash } from "../content/links.js";
+import { LINK_KINDS, addressWith, linkHash, readHash } from "../content/links.js";
 import { searchGlossary } from "../content/search.js";
 import { glossary } from "../content/world.js";
 import { spelledCount } from "../content/numbers.js";
@@ -48,6 +48,17 @@ export default function Glossary() {
     setTarget(null);
   }, [target]);
 
+  // The address names the open word. Closing only clears its own link, because
+  // opening another word closes the previous one a moment later.
+  function followToggle(event, id) {
+    const hash = linkHash(LINK_KINDS.word, id);
+    if (event.currentTarget.open) {
+      window.history.replaceState(null, "", addressWith(hash));
+    } else if (window.location.hash === hash) {
+      window.history.replaceState(null, "", addressWith(""));
+    }
+  }
+
   return (
     <section className="glossary" id="world" aria-labelledby="glossary-title">
       <div className="glossary__layout">
@@ -95,7 +106,7 @@ export default function Glossary() {
           )}
 
           {matches.map((entry) => (
-            <details className="glossary__item" id={`kata-${entry.id}`} key={entry.id} name="kage-glossary">
+            <details className="glossary__item" id={`kata-${entry.id}`} key={entry.id} name="kage-glossary" onToggle={(event) => followToggle(event, entry.id)}>
               <summary className="glossary__summary">
                 <span className="glossary__index" aria-hidden="true">
                   {String(glossary.indexOf(entry) + 1).padStart(2, "0")}
