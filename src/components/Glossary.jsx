@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { copyText } from "../content/clipboard.js";
 import { LINK_KINDS, addressWith, linkHash, readHash } from "../content/links.js";
 import { searchGlossary } from "../content/search.js";
 import { glossary } from "../content/world.js";
@@ -47,6 +48,14 @@ export default function Glossary() {
     item.scrollIntoView();
     setTarget(null);
   }, [target]);
+
+  const [linkNote, setLinkNote] = useState({ id: null, text: "" });
+
+  async function copyWordLink(entry) {
+    const link = `${window.location.origin}${window.location.pathname}${linkHash(LINK_KINDS.word, entry.id)}`;
+    const text = (await copyText(link)) ? `Tautan ${entry.term} disalin.` : link;
+    setLinkNote({ id: entry.id, text });
+  }
 
   // The address names the open word. Closing only clears its own link, because
   // opening another word closes the previous one a moment later.
@@ -127,6 +136,14 @@ export default function Glossary() {
                   <i lang="ja-Latn">{entry.romaji}</i>
                 </p>
                 <p className="glossary__meaning">{entry.meaning}</p>
+                <div className="glossary__share">
+                  <button className="glossary__link" type="button" onClick={() => copyWordLink(entry)}>
+                    Salin tautan kata
+                  </button>
+                  <p className="glossary__link-note" role="status">
+                    {linkNote.id === entry.id ? linkNote.text : ""}
+                  </p>
+                </div>
               </div>
             </details>
           ))}

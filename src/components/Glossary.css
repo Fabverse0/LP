@@ -312,3 +312,43 @@
     display: none;
   }
 }
+
+.glossary__share {
+  display: flex;
+  grid-column: 2;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin-top: 14px;
+}
+
+.glossary__link {
+  min-height: 44px;
+  padding: 0;
+  border-bottom: 2px solid currentColor;
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: var(--size-small);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.glossary__link-note {
+  min-width: 0;
+  font-size: var(--size-small);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+  .glossary__share {
+    grid-column: 1;
+  }
+}
+
+@media print {
+  .glossary__share {
+    display: none;
+  }
+}
