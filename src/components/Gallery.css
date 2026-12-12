@@ -378,3 +378,9 @@
     font-size: 3.5rem;
   }
 }
+
+@media print {
+  .gallery-lightbox__share {
+    display: none;
+  }
+}

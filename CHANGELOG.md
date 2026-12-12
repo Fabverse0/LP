@@ -1,5 +1,11 @@
 # Catatan perubahan
 
+## Putaran 19
+
+- Tautan langsung ke istilah glosarium (`#kata/<id>`): membuka katanya, mengosongkan pencarian, dan bisa disalin.
+- Alamat mengikuti kata yang terbuka.
+- Tombol salin tautan tidak ikut tercetak.
+
 ## Putaran 18
 
 - Tautan langsung ke bingkai galeri (`#bingkai/<id>`) dan tokoh (`#tokoh/<id>`), dengan tombol salin di lightbox dan panel tokoh.

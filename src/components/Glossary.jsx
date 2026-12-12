@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
+import { copyText } from "../content/clipboard.js";
+import { LINK_KINDS, addressWith, linkHash, readHash } from "../content/links.js";
 import { searchGlossary } from "../content/search.js";
 import { glossary } from "../content/world.js";
 import { spelledCount } from "../content/numbers.js";
@@ -22,6 +24,49 @@ export default function Glossary() {
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
+
+  // A shared link like /#kata/lentera opens that word, even if a search hides it.
+  const [target, setTarget] = useState(null);
+
+  useEffect(() => {
+    function readTarget() {
+      const id = readHash(window.location.hash, LINK_KINDS.word);
+      if (!glossary.some((entry) => entry.id === id)) return;
+      setQuery("");
+      setTarget(id);
+    }
+    readTarget();
+    window.addEventListener("hashchange", readTarget);
+    return () => window.removeEventListener("hashchange", readTarget);
+  }, []);
+
+  useEffect(() => {
+    if (!target) return;
+    const item = document.getElementById(`kata-${target}`);
+    if (!item) return;
+    item.open = true;
+    item.scrollIntoView();
+    setTarget(null);
+  }, [target]);
+
+  const [linkNote, setLinkNote] = useState({ id: null, text: "" });
+
+  async function copyWordLink(entry) {
+    const link = `${window.location.origin}${window.location.pathname}${linkHash(LINK_KINDS.word, entry.id)}`;
+    const text = (await copyText(link)) ? `Tautan ${entry.term} disalin.` : link;
+    setLinkNote({ id: entry.id, text });
+  }
+
+  // The address names the open word. Closing only clears its own link, because
+  // opening another word closes the previous one a moment later.
+  function followToggle(event, id) {
+    const hash = linkHash(LINK_KINDS.word, id);
+    if (event.currentTarget.open) {
+      window.history.replaceState(null, "", addressWith(hash));
+    } else if (window.location.hash === hash) {
+      window.history.replaceState(null, "", addressWith(""));
+    }
+  }
 
   return (
     <section className="glossary" id="world" aria-labelledby="glossary-title">
@@ -70,7 +115,7 @@ export default function Glossary() {
           )}
 
           {matches.map((entry) => (
-            <details className="glossary__item" key={entry.id} name="kage-glossary">
+            <details className="glossary__item" id={`kata-${entry.id}`} key={entry.id} name="kage-glossary" onToggle={(event) => followToggle(event, entry.id)}>
               <summary className="glossary__summary">
                 <span className="glossary__index" aria-hidden="true">
                   {String(glossary.indexOf(entry) + 1).padStart(2, "0")}
@@ -91,6 +136,14 @@ export default function Glossary() {
                   <i lang="ja-Latn">{entry.romaji}</i>
                 </p>
                 <p className="glossary__meaning">{entry.meaning}</p>
+                <div className="glossary__share">
+                  <button className="glossary__link" type="button" onClick={() => copyWordLink(entry)}>
+                    Salin tautan kata
+                  </button>
+                  <p className="glossary__link-note" role="status">
+                    {linkNote.id === entry.id ? linkNote.text : ""}
+                  </p>
+                </div>
               </div>
             </details>
           ))}
