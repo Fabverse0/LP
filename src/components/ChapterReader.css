@@ -560,6 +560,7 @@ button.reader__turn:hover {
 
 @media print {
   .reader__themes,
+  .reader__contents,
   .reader__remaining {
     display: none !important;
   }
