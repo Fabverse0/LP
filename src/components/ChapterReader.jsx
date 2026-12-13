@@ -272,7 +272,16 @@ export default function ChapterReader({
     scheduleProgress();
   }
 
+  // Escape backs out one level: the open list first, the reader after that.
+  function closeContentsWithEscape(event) {
+    if (event.key !== "Escape" || !contentsOpen) return;
+    event.preventDefault();
+    setContentsOpen(false);
+    contentsToggle.current?.focus();
+  }
+
   function handleKeyDown(event) {
+    closeContentsWithEscape(event);
     changeReadingWithKeys(event);
     changeChapterWithKeys(event);
     keepFocusInside(event);
