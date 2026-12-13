@@ -91,6 +91,7 @@ export default function ChapterReader({
   const [textSize, setTextSize] = useState(readTextSize);
   const [theme, setTheme] = useState(readReaderTheme);
   const [contentsOpen, setContentsOpen] = useState(false);
+  const contentsToggle = useRef(null);
 
   // Sync to the requested chapter while rendering, so effects never see a stale chapter on open.
   const request = isOpen ? chapterId ?? "" : null;
@@ -252,6 +253,13 @@ export default function ChapterReader({
       });
       return;
     }
+    if (event.key.toLowerCase() === "i" && !event.shiftKey) {
+      event.preventDefault();
+      setContentsOpen((open) => !open);
+      // The list sits under the heading; focusing its toggle brings it into view.
+      contentsToggle.current?.focus();
+      return;
+    }
     const direction = { "-": -1, "+": 1, "=": 1 }[event.key];
     if (!direction) return;
     event.preventDefault();
@@ -295,7 +303,7 @@ export default function ChapterReader({
       onClose={onClose}
       onKeyDown={handleKeyDown}
       onScroll={scheduleProgress}
-      aria-keyshortcuts="ArrowLeft ArrowRight - + T"
+      aria-keyshortcuts="ArrowLeft ArrowRight - + T I"
       onCancel={(event) => {
         event.preventDefault();
         onClose();
@@ -379,7 +387,7 @@ export default function ChapterReader({
             open={contentsOpen}
             onToggle={(event) => setContentsOpen(event.currentTarget.open)}
           >
-            <summary>Daftar isi</summary>
+            <summary ref={contentsToggle}>Daftar isi</summary>
             {contentsOpen && <Contents currentId={currentId} onChoose={chooseFromContents} />}
           </details>
         </header>
