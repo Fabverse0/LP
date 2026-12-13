@@ -34,5 +34,6 @@ export const shortcuts = [
   { keys: ["Home", "End"], label: "Bingkai pertama / terakhir di galeri" },
   { keys: ["−", "+"], label: "Teks lebih kecil / besar di pembaca" },
   { keys: ["T"], label: "Ganti tema baca Gelap / Kertas" },
+  { keys: ["I"], label: "Buka daftar isi di pembaca" },
   { keys: ["?"], label: "Tampilkan pintasan ini" },
 ];
