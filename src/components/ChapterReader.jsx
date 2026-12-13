@@ -5,6 +5,7 @@ import {
   getChapter,
   readingMinutes,
   markChapterRead,
+  readChapterIds,
   readScroll,
   rememberLastChapter,
   saveScroll,
@@ -12,7 +13,7 @@ import {
 import { artworkImage } from "../content/artwork.js";
 import { copyText } from "../content/clipboard.js";
 import { LINK_KINDS, linkHash } from "../content/links.js";
-import { remainingMinutes } from "../content/progress.js";
+import { chapterStatus, remainingMinutes } from "../content/progress.js";
 import {
   readReaderTheme,
   readTextSize,
@@ -47,6 +48,28 @@ function ArrowIcon({ direction }) {
   );
 }
 
+// Mounted only while open, so the finished marks are read fresh each time.
+function Contents({ currentId, onChoose }) {
+  const readIds = readChapterIds();
+  return (
+    <ol>
+      {chapters.map((entry) => (
+        <li key={entry.id}>
+          <button
+            type="button"
+            disabled={entry.status !== "available"}
+            aria-current={entry.id === currentId ? "true" : undefined}
+            onClick={() => onChoose(entry)}
+          >
+            <span>{entry.number}. {entry.title}</span>
+            <span className="reader__contents-status">{chapterStatus(entry, readIds)}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export default function ChapterReader({
   isOpen,
   onClose,
@@ -67,6 +90,7 @@ export default function ChapterReader({
   const [requested, setRequested] = useState(null);
   const [textSize, setTextSize] = useState(readTextSize);
   const [theme, setTheme] = useState(readReaderTheme);
+  const [contentsOpen, setContentsOpen] = useState(false);
 
   // Sync to the requested chapter while rendering, so effects never see a stale chapter on open.
   const request = isOpen ? chapterId ?? "" : null;
@@ -162,7 +186,10 @@ export default function ChapterReader({
   // Leaving a chapter or closing the reader must not drop a save that is still waiting.
   useEffect(() => flushSave, [currentId, isOpen]);
 
-  useEffect(() => setCopyNote(""), [currentId, isOpen]);
+  useEffect(() => {
+    setCopyNote("");
+    setContentsOpen(false);
+  }, [currentId, isOpen]);
 
   async function copyChapterLink() {
     const { origin, pathname } = window.location;
@@ -185,8 +212,19 @@ export default function ChapterReader({
   function goTo(target) {
     if (!target) return;
     navigated.current = true;
+    // Close before the next chapter renders, or its new list starts out open.
+    setContentsOpen(false);
     setCurrentId(target.id);
     onChapterChange?.(target.id);
+  }
+
+  function chooseFromContents(entry) {
+    if (entry.id === currentId) {
+      setContentsOpen(false);
+      title.current?.focus();
+    } else {
+      goTo(entry);
+    }
   }
 
   function changeChapterWithKeys(event) {
@@ -336,6 +374,14 @@ export default function ChapterReader({
               </button>
             ))}
           </div>
+          <details
+            className="reader__contents"
+            open={contentsOpen}
+            onToggle={(event) => setContentsOpen(event.currentTarget.open)}
+          >
+            <summary>Daftar isi</summary>
+            {contentsOpen && <Contents currentId={currentId} onChoose={chooseFromContents} />}
+          </details>
         </header>
 
         <figure className="reader__cover">
