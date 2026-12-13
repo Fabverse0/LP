@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { availableChapters, readingMinutes } from "../src/content/chapters.js";
-import { readingSummary, remainingMinutes } from "../src/content/progress.js";
+import { readingSummary, remainingMinutes, chapterStatus } from "../src/content/progress.js";
 
 test("summarizes available chapter progress", () => {
   const summary = readingSummary([]);
@@ -53,4 +53,16 @@ test("an odd position counts as the start", () => {
   const chapter = availableChapters[0];
   assert.equal(remainingMinutes(chapter, Number.NaN), readingMinutes(chapter));
   assert.equal(remainingMinutes(chapter, -3), readingMinutes(chapter));
+});
+
+test("chapter status names soon, finished and newest chapters", () => {
+  const list = [
+    { id: "a", status: "available" },
+    { id: "b", status: "available" },
+  ];
+  assert.equal(chapterStatus({ id: "c", status: "soon" }, [], list), "Segera");
+  assert.equal(chapterStatus(list[0], ["a"], list), "Selesai");
+  assert.equal(chapterStatus(list[0], [], list), "");
+  assert.equal(chapterStatus(list[1], [], list), "Baru");
+  assert.equal(chapterStatus(list[1], ["b"], list), "Selesai");
 });

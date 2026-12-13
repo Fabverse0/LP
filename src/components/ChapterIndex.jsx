@@ -12,7 +12,7 @@ import {
   resetReading,
   readingMinutes,
 } from "../content/chapters.js";
-import { readingSummary } from "../content/progress.js";
+import { chapterStatus, readingSummary } from "../content/progress.js";
 import { spelledCount } from "../content/numbers.js";
 import "./ChapterIndex.css";
 
@@ -102,8 +102,8 @@ function useConfirmReset() {
 }
 
 function chapterMark(chapter, readIds) {
-  if (readIds.includes(chapter.id)) return " · Selesai";
-  return chapter.id === availableChapters.at(-1).id ? " · Baru" : "";
+  const status = chapterStatus(chapter, readIds);
+  return status ? ` · ${status}` : "";
 }
 
 export default function ChapterIndex({ onOpen, readerOpen = false }) {
