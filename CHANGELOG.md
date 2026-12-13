@@ -1,5 +1,11 @@
 # Catatan perubahan
 
+## Putaran 20
+
+- Daftar isi di pembaca bab: lompat ke bab mana pun, dengan tanda Selesai, Baru, dan Segera.
+- Tombol `I` membukanya; `Esc` menutup daftar dulu sebelum menutup pembaca.
+- Daftar isi tidak ikut tercetak.
+
 ## Putaran 19
 
 - Tautan langsung ke istilah glosarium (`#kata/<id>`): membuka katanya, mengosongkan pencarian, dan bisa disalin.
