@@ -1,0 +1,29 @@
+.seen-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: var(--size-small);
+}
+
+.seen-in button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.seen-in button:hover {
+  text-decoration: underline;
+}
+
+@media print {
+  .seen-in {
+    display: none;
+  }
+}
