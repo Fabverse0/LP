@@ -18,6 +18,8 @@ export default function Characters() {
       const id = readHash(window.location.hash, LINK_KINDS.character);
       if (!characters.some((person) => person.id === id)) return;
       setActiveId(id);
+      // Focus first: focusing afterwards would cut a smooth scroll short.
+      tabs.current[characters.findIndex((person) => person.id === id)]?.focus({ preventScroll: true });
       document.getElementById("characters")?.scrollIntoView();
     }
     selectFromHash();
