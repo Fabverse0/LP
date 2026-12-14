@@ -491,7 +491,7 @@ function App() {
 
         <QuoteMarquee />
 
-        <Glossary />
+        <Glossary onOpen={openChapter} />
 
         <Storyboard />
 
