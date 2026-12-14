@@ -45,6 +45,8 @@ export default function Glossary() {
     const item = document.getElementById(`kata-${target}`);
     if (!item) return;
     item.open = true;
+    // Focus first: focusing afterwards would cut a smooth scroll short.
+    item.querySelector("summary")?.focus({ preventScroll: true });
     item.scrollIntoView();
     setTarget(null);
   }, [target]);
