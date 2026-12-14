@@ -23,3 +23,8 @@ export function peopleIn(chapter, people = characters) {
   const text = chapterText(chapter);
   return people.filter((person) => mentionsAny(text, person.mentions));
 }
+
+/** The readable chapters that mention a character or a glossary word. */
+export function chaptersMentioning(entry, list = availableChapters) {
+  return list.filter((chapter) => mentionsAny(chapterText(chapter), namesOf(entry)));
+}
