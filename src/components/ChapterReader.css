@@ -646,3 +646,9 @@ button.reader__turn:hover {
   background: var(--paper);
   color: var(--night);
 }
+
+@media print {
+  .reader__cast {
+    display: none;
+  }
+}
