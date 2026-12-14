@@ -18,3 +18,8 @@ export function wordsIn(chapter, entries = glossary) {
   const text = chapterText(chapter);
   return entries.filter((entry) => mentionsAny(text, namesOf(entry)));
 }
+
+export function peopleIn(chapter, people = characters) {
+  const text = chapterText(chapter);
+  return people.filter((person) => mentionsAny(text, person.mentions));
+}
