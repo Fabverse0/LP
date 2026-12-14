@@ -73,6 +73,7 @@ function Contents({ currentId, onChoose }) {
 export default function ChapterReader({
   isOpen,
   onClose,
+  onVisit,
   atmosphere,
   chapterId,
   onChapterChange,
