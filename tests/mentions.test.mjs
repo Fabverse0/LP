@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mentionsAny, peopleIn, wordsIn } from "../src/content/mentions.js";
+import { chaptersMentioning, mentionsAny, peopleIn, wordsIn } from "../src/content/mentions.js";
 import { getChapter } from "../src/content/chapters.js";
+import { characters, glossary } from "../src/content/world.js";
 
 test("mentions match whole words, with or without -nya", () => {
   assert.equal(mentionsAny("Jeruknya sudah habis.", ["Jeruk"]), true);
@@ -22,4 +23,9 @@ test("characters appear where the story names them", () => {
   assert.ok(ids("kain-tanpa-lambang").includes("ishida"));
   assert.ok(!ids("sungai-yang-sama").includes("ishida"));
   assert.ok(ids("sungai-yang-sama").includes("perempuan"));
+});
+
+test("only the oath is never named in the story", () => {
+  const silent = [...characters, ...glossary].filter((entry) => chaptersMentioning(entry).length === 0);
+  assert.deepEqual(silent.map((entry) => entry.id), ["sumpah"]);
 });
