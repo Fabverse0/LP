@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mentionsAny, wordsIn } from "../src/content/mentions.js";
+import { mentionsAny, peopleIn, wordsIn } from "../src/content/mentions.js";
 import { getChapter } from "../src/content/chapters.js";
 
 test("mentions match whole words, with or without -nya", () => {
@@ -15,4 +15,11 @@ test("a chapter lists only the words it uses", () => {
   assert.ok(ids.includes("gulungan"));
   assert.ok(ids.includes("kamon"));
   assert.deepEqual(wordsIn({ title: "x", intro: "y", paragraphs: [] }), []);
+});
+
+test("characters appear where the story names them", () => {
+  const ids = (id) => peopleIn(getChapter(id)).map((person) => person.id);
+  assert.ok(ids("kain-tanpa-lambang").includes("ishida"));
+  assert.ok(!ids("sungai-yang-sama").includes("ishida"));
+  assert.ok(ids("sungai-yang-sama").includes("perempuan"));
 });
