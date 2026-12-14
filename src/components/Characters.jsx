@@ -4,11 +4,12 @@ import { artworkByPath } from "../content/artwork.js";
 import { copyText } from "../content/clipboard.js";
 import { LINK_KINDS, addressWith, linkHash, readHash } from "../content/links.js";
 import { spelledCount } from "../content/numbers.js";
+import SeenIn from "./SeenIn.jsx";
 import "./Characters.css";
 
 const KEY_STEPS = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
 
-export default function Characters() {
+export default function Characters({ onOpen }) {
   const [activeId, setActiveId] = useState(characters[0].id);
   const tabs = useRef([]);
 
@@ -138,6 +139,7 @@ export default function Characters() {
                   <blockquote className="characters__quote">
                     <p>“{person.quote}”</p>
                   </blockquote>
+                  <SeenIn entry={person} onOpen={onOpen} />
                   <div className="characters__share">
                     <button className="characters__link" type="button" onClick={() => copyPersonLink(person)}>
                       Salin tautan tokoh

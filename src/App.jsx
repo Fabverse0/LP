@@ -487,7 +487,7 @@ function App() {
           </div>
         </section>
 
-        <Characters />
+        <Characters onOpen={openChapter} />
 
         <QuoteMarquee />
 
