@@ -41,6 +41,12 @@ Dial: ENERGY 3 / RHYTHM 3 / MOTION 3.
 - Semua gerak berhenti saat `prefers-reduced-motion: reduce`.
 - Tanpa em dash di teks yang tampil.
 
+## Cerita dan dunia
+
+Daftar tokoh dan kata per bab dihitung dari teks bab, bukan ditulis tangan. Tiap entri hanya
+menyebut bagaimana cerita memanggilnya (`mentions`), jadi bab baru ikut terhubung sendiri.
+Pencocokan hanya kata utuh, dengan akhiran `-nya`. Pengujian memastikan tiap entri punya bab.
+
 ## Pintasan di pembaca
 
 Di dalam pembaca, `T` berarti tema, bukan lompat ke Tokoh. Pintasan halaman sudah mati saat dialog terbuka, jadi huruf yang sama bisa dipakai ulang tanpa bentrok. `I` (isi) membuka daftar isi, dan `Esc` mundur satu tingkat: daftar dulu, baru pembaca. Ukuran teks memakai `-` dan `+` agar mirip zoom peramban, tetapi tanpa Ctrl sehingga zoom peramban tetap utuh.

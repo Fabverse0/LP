@@ -23,6 +23,7 @@ import {
   storeTextSize,
   textSizes,
 } from "../content/preferences.js";
+import ChapterCast from "./ChapterCast.jsx";
 import "./ChapterReader.css";
 
 const ordinals = ["pertama", "kedua", "ketiga", "keempat", "kelima", "keenam", "ketujuh"];
@@ -73,6 +74,7 @@ function Contents({ currentId, onChoose }) {
 export default function ChapterReader({
   isOpen,
   onClose,
+  onVisit,
   atmosphere,
   chapterId,
   onChapterChange,
@@ -422,6 +424,7 @@ export default function ChapterReader({
           ))}
           <footer className="reader__ending">
             <p>Akhir bab {ordinal(chapter.number)}.</p>
+            <ChapterCast chapter={chapter} onVisit={onVisit} />
             <div className="reader__share">
               <button className="reader__copy" type="button" onClick={copyChapterLink}>
                 Salin tautan bab

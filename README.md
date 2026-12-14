@@ -40,6 +40,9 @@ pengujian dengan runner bawaan Node (`tests/`, butuh Node 20 atau lebih baru).
 
 Pembaca, lightbox, daftar tokoh, dan glosarium punya tombol untuk menyalin tautan ini.
 
+Akhir tiap bab menampilkan tokoh dan kata yang disebut di situ. Sebaliknya, panel tokoh dan
+istilah glosarium menunjukkan bab tempat mereka muncul.
+
 ## Pintasan keyboard
 
 `R` baca bab terakhir, `1` `2` `3` ganti suasana, `←` `→` pindah bab di pembaca,

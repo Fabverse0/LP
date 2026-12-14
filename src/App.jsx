@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { LINK_KINDS, addressWith, linkHash, readHash } from "./content/links.js";
 import HeroScene from "./components/HeroScene.jsx";
 import ChapterReader from "./components/ChapterReader.jsx";
@@ -208,6 +208,24 @@ function useThemeColor(hour) {
 
 const totalMinutes = availableChapters.reduce((sum, chapter) => sum + readingMinutes(chapter), 0);
 
+// Leaving the reader for a character or a word. This runs after the reader has
+// cleared its own address, so the new link is the one that stays.
+function useVisit(readerOpen, closeReader) {
+  const pending = useRef("");
+
+  useEffect(() => {
+    if (readerOpen || !pending.current) return;
+    window.history.replaceState(null, "", addressWith(pending.current));
+    pending.current = "";
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  }, [readerOpen]);
+
+  return useCallback((kind, id) => {
+    pending.current = linkHash(kind, id);
+    closeReader();
+  }, [closeReader]);
+}
+
 function useChapterLink(readerOpen, chapterId, openChapter) {
   // A shared link like /#baca/sungai-yang-sama opens that chapter on arrival.
   useEffect(() => {
@@ -287,11 +305,14 @@ function App() {
     setReaderOpen(true);
   }, []);
 
+  const closeReader = useCallback(() => setReaderOpen(false), []);
+
   useSectionReveal();
   const hasTrail = useHasTrail();
   useThemeColor(activeHour);
   useReadingTitle(readerOpen, readerChapter);
   useChapterLink(readerOpen, readerChapter, openChapter);
+  const visit = useVisit(readerOpen, closeReader);
   usePageShortcuts({
     onHour: setActiveHour,
     onRead: openReader,
@@ -466,11 +487,11 @@ function App() {
           </div>
         </section>
 
-        <Characters />
+        <Characters onOpen={openChapter} />
 
         <QuoteMarquee />
 
-        <Glossary />
+        <Glossary onOpen={openChapter} />
 
         <Storyboard />
 
@@ -553,7 +574,8 @@ function App() {
       <AmbientSound />
       <ChapterReader
         isOpen={readerOpen}
-        onClose={() => setReaderOpen(false)}
+        onClose={closeReader}
+        onVisit={visit}
         atmosphere={selectedHour.label}
         chapterId={readerChapter}
         onChapterChange={setReaderChapter}

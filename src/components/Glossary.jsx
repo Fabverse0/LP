@@ -4,9 +4,10 @@ import { LINK_KINDS, addressWith, linkHash, readHash } from "../content/links.js
 import { searchGlossary } from "../content/search.js";
 import { glossary } from "../content/world.js";
 import { spelledCount } from "../content/numbers.js";
+import SeenIn from "./SeenIn.jsx";
 import "./Glossary.css";
 
-export default function Glossary() {
+export default function Glossary({ onOpen }) {
   const [query, setQuery] = useState("");
   const matches = searchGlossary(glossary, query);
   const field = useRef(null);
@@ -45,6 +46,8 @@ export default function Glossary() {
     const item = document.getElementById(`kata-${target}`);
     if (!item) return;
     item.open = true;
+    // Focus first: focusing afterwards would cut a smooth scroll short.
+    item.querySelector("summary")?.focus({ preventScroll: true });
     item.scrollIntoView();
     setTarget(null);
   }, [target]);
@@ -136,6 +139,7 @@ export default function Glossary() {
                   <i lang="ja-Latn">{entry.romaji}</i>
                 </p>
                 <p className="glossary__meaning">{entry.meaning}</p>
+                <SeenIn entry={entry} onOpen={onOpen} />
                 <div className="glossary__share">
                   <button className="glossary__link" type="button" onClick={() => copyWordLink(entry)}>
                     Salin tautan kata

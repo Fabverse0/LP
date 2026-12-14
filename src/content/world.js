@@ -6,6 +6,8 @@ import { chapters } from "./chapters.js";
 export const characters = [
   {
     id: "ronin",
+    // How the story refers to them.
+    mentions: ["ronin"],
     name: "Kage",
     role: "Sang ronin",
     kanji: "影",
@@ -23,6 +25,8 @@ export const characters = [
   },
   {
     id: "perempuan",
+    // How the story refers to them.
+    mentions: ["perempuan itu", "perempuan bergerobak"],
     name: "Perempuan bergerobak",
     role: "Penarik roda",
     kanji: "車",
@@ -40,6 +44,8 @@ export const characters = [
   },
   {
     id: "anak",
+    // How the story refers to them.
+    mentions: ["anak itu"],
     name: "Anak berlentera",
     role: "Penjaga cahaya",
     kanji: "灯",
@@ -57,6 +63,8 @@ export const characters = [
   },
   {
     id: "ishida",
+    // How the story refers to them.
+    mentions: ["Ishida"],
     name: "Ishida",
     role: "Pembawa perintah",
     kanji: "石",
@@ -74,6 +82,8 @@ export const characters = [
   },
   {
     id: "tuan",
+    // How the story refers to them.
+    mentions: ["tuannya", "tuan kita"],
     name: "Sang tuan",
     role: "Yang telah mati",
     kanji: "主",
@@ -103,6 +113,7 @@ export const glossary = [
   {
     id: "kamon",
     term: "Kamon",
+    mentions: ["kamon", "lambang"],
     kanji: "家紋",
     romaji: "kamon",
     meaning:
@@ -135,6 +146,7 @@ export const glossary = [
   {
     id: "jalan-sungai",
     term: "Jalan sungai",
+    mentions: ["jalan sungai", "jalan di sebelah sungai", "pohon di dekat sungai"],
     kanji: "川沿い",
     romaji: "kawazoi",
     meaning:

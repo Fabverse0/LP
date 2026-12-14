@@ -615,3 +615,40 @@ button.reader__turn:hover {
 .reader__contents button:focus-visible {
   outline-offset: -4px;
 }
+
+.reader__cast {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.reader__cast ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.reader__cast button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid currentColor;
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  text-align: left;
+}
+
+.reader__cast button:hover {
+  background: var(--paper);
+  color: var(--night);
+}
+
+@media print {
+  .reader__cast {
+    display: none;
+  }
+}

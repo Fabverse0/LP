@@ -1,5 +1,11 @@
 # Catatan perubahan
 
+## Putaran 21
+
+- Akhir bab menampilkan tokoh dan kata yang disebut; memilihnya menutup pembaca dan membuka bagiannya.
+- Panel tokoh dan glosarium menunjukkan bab tempat mereka muncul.
+- Tautan ke tokoh atau kata kini juga memindahkan fokus ke sana.
+
 ## Putaran 20
 
 - Daftar isi di pembaca bab: lompat ke bab mana pun, dengan tanda Selesai, Baru, dan Segera.
