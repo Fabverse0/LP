@@ -10,6 +10,12 @@ export function readingSummary(readIds, list = availableChapters) {
   return { done, total: list.length, minutesLeft };
 }
 
+/** The line above the chapter list once something has been finished. */
+export function progressLine({ done, total, minutesLeft }) {
+  if (done >= total) return `Semua ${total} bab selesai dibaca`;
+  return `${done} dari ${total} bab selesai · sekitar ${minutesLeft} menit lagi`;
+}
+
 /** One word about a chapter: not out yet, finished, newest, or nothing to say. */
 export function chapterStatus(chapter, readIds, list = availableChapters) {
   if (chapter.status !== "available") return "Segera";
