@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { journeyDescription, journeyPath, waypoints } from "../content/world.js";
-import { chapters } from "../content/chapters.js";
+import { chapters, storyComplete } from "../content/chapters.js";
 import { spelledCount } from "../content/numbers.js";
 import "./JourneyMap.css";
 
@@ -93,7 +93,8 @@ export default function JourneyMap({ onOpen }) {
           <p className="journey__eyebrow">Perjalanan</p>
           <h2 id="journey-title">Dari ladang ke celah gunung</h2>
           <p className="journey__lead">
-            {spelledCount(waypoints.length)} bab, satu jalan. Garisnya mengikuti langkah yang belum selesai.
+            {spelledCount(waypoints.length)} bab, satu jalan.{" "}
+            {storyComplete() ? "Garisnya berakhir di celah." : "Garisnya mengikuti langkah yang belum selesai."}
           </p>
         </header>
 
