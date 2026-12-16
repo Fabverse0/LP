@@ -40,6 +40,9 @@ pengujian dengan runner bawaan Node (`tests/`, butuh Node 20 atau lebih baru).
 
 Pembaca, lightbox, daftar tokoh, dan glosarium punya tombol untuk menyalin tautan ini.
 
+Ceritanya tamat dalam lima bab. Selama masih ada bab berstatus `soon`, halaman otomatis kembali
+menampilkan "Segera"; begitu semuanya terbit, hero, daftar bab, peta, dan formulir menyesuaikan.
+
 Akhir tiap bab menampilkan tokoh dan kata yang disebut di situ. Sebaliknya, panel tokoh dan
 istilah glosarium menunjukkan bab tempat mereka muncul.
 
