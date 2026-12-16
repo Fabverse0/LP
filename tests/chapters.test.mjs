@@ -50,3 +50,8 @@ test("the story is complete only when nothing is left to publish", () => {
   assert.equal(storyComplete([{ status: "available" }]), true);
   assert.equal(storyComplete([{ status: "available" }, { status: "soon" }]), false);
 });
+
+test("the published story is complete and ends at the pass", () => {
+  assert.equal(storyComplete(), true);
+  assert.equal(availableChapters.at(-1).id, "celah-gunung");
+});
