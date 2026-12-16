@@ -1,5 +1,11 @@
 # Catatan perubahan
 
+## Putaran 22
+
+- Bab 5 "Celah gunung" terbit: ceritanya tamat.
+- Pembaca menutup cerita dengan tanda 完 dan tombol baca dari awal.
+- Hero, daftar bab, peta, dan formulir tidak lagi menjanjikan bab berikutnya.
+
 ## Putaran 21
 
 - Akhir bab menampilkan tokoh dan kata yang disebut; memilihnya menutup pembaca dan membuka bagiannya.
