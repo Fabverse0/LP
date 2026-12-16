@@ -73,12 +73,28 @@ export const chapters = [
     title: "Celah gunung",
     kanji: "峠",
     intro: "Jalan yang ditinggalkan kemarin masih menunggu jawabannya.",
-    paragraphs: [],
-    status: "soon",
+    paragraphs: [
+      "Ishida datang sebelum matahari melewati atap lumbung. Bulan baru sudah lewat semalam. Di belakangnya ada dua belas orang, lebih sedikit daripada yang diperkirakan ronin itu, dan jauh lebih banyak daripada yang sanggup dihadapi satu pagar bambu.",
+      "Desa hampir kosong. Gerobak terakhir sudah berada di seberang sungai. Tiga rumah yang memilih tinggal membuka pintunya, seperti pada hari biasa. Seorang perempuan tua menjemur kain. Ia tidak menoleh ketika kuda-kuda berhenti.",
+      "Ronin itu tetap duduk di bawah lentera. Pedangnya ada di pangkuan, masih di dalam sarung. Ishida turun dan memandang pedang itu lama sekali. “Kau menunggu untuk berkelahi,” katanya. Ronin itu menggeleng. Ia menunggu untuk bertanya.",
+      "“Sumpah kita diucapkan kepada siapa?” Ishida menjawab tanpa berpikir: kepada tuan. “Dan isinya?” Kali ini jawabannya datang lebih pelan. Melindungi rumahnya. Melindungi orang-orang yang hidup di tanahnya. Mereka mengucapkannya pada musim dingin pertama, berlutut berdampingan di lantai yang membekukan lutut.",
+      "Ronin itu menunjuk rumah dengan kain yang dijemur. Ia tidak menambahkan apa pun. Ishida memandang ke sana, lalu ke lumbung, lalu ke gulungan di tangannya. Orang-orang di belakangnya menunggu. Salah seorang dari mereka lahir di desa seperti ini.",
+      "“Kalau lumbung itu tidak kubakar, perintahnya tetap ada,” kata Ishida. “Ia tidak hilang hanya karena aku tidak menyukainya.” Ronin itu setuju. Perintah tidak bisa dicabut oleh orang yang hidup. Tetapi ia bisa dikembalikan kepada orang yang memberikannya.",
+      "Abu tuan mereka disimpan di kuil kecil di celah gunung, tempat yang pada hari pertama hendak didatangi ronin itu dan tidak pernah ia capai. Ishida mengerti sebelum kalimat itu selesai. Ia menyuruh orang-orangnya menunggu di tepi desa. Tidak ada yang keberatan.",
+      "Jalur pendakian lebih curam daripada kelihatannya dari bawah. Mereka berjalan tanpa banyak bicara, seperti dulu saat berjaga. Di tengah jalan ronin itu mengeluarkan jeruk kering yang terlupa di dasar kantong, membelahnya, dan memberikan separuh. Ishida memakannya tanpa bertanya dari mana asalnya.",
+      "Kuil itu hanya sebuah atap, sebuah batu, dan angin. Ishida meletakkan gulungan di atas batu. Ronin itu meletakkan sisa kain tanpa lambang di sampingnya. Mereka menunduk. Tidak ada jawaban, dan untuk pertama kalinya tidak ada yang menunggu jawaban.",
+      "Dari celah terlihat dua lembah. Di satu sisi, rumah tuan yang jendelanya gelap. Di sisi lain, sungai, asap dapur, dan satu titik cahaya di tiang pagar yang lupa dipadamkan. Ishida bertanya ke mana ia akan pergi. Ronin itu memandang cahaya itu, mengencangkan tali sandalnya, dan mulai turun.",
+    ],
+    status: "available",
   },
 ];
 
 export const availableChapters = chapters.filter((chapter) => chapter.status === "available");
+
+/** True once no chapter is still waiting to be published. */
+export function storyComplete(list = chapters) {
+  return list.every((chapter) => chapter.status === "available");
+}
 
 export function getChapter(id) {
   return chapters.find((chapter) => chapter.id === id);

@@ -9,6 +9,7 @@ import {
   readScroll,
   rememberLastChapter,
   saveScroll,
+  storyComplete,
 } from "../content/chapters.js";
 import { artworkImage } from "../content/artwork.js";
 import { copyText } from "../content/clipboard.js";
@@ -433,6 +434,15 @@ export default function ChapterReader({
                 {copyNote}
               </p>
             </div>
+            {!next && storyComplete() && (
+              <div className="reader__finale">
+                <p lang="ja" aria-hidden="true">完</p>
+                <p>Tamat. Terima kasih sudah berjalan sampai celah.</p>
+                <button type="button" onClick={() => goTo(availableChapters[0])}>
+                  Baca dari awal
+                </button>
+              </div>
+            )}
             <div className="reader__pager">
               {previous && (
                 <button className="reader__turn reader__turn--prev" type="button" onClick={() => goTo(previous)}>

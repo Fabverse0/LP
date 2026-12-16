@@ -13,7 +13,9 @@ import {
 
 const FIRST = "jalan-tanpa-tuan";
 const SECOND = "sungai-yang-sama";
-const UPCOMING = chapters.find((chapter) => chapter.status === "soon").id;
+// A draft of our own, so these tests do not need the story to be unfinished.
+const UPCOMING = "draf";
+chapters.push({ id: UPCOMING, status: "soon", paragraphs: [] });
 
 function installBrowserStub() {
   const store = new Map();

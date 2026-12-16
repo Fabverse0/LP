@@ -652,3 +652,40 @@ button.reader__turn:hover {
     display: none;
   }
 }
+
+.reader__finale {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px 16px;
+  border-block: 2px solid currentColor;
+  text-align: center;
+}
+
+.reader__finale p:first-child {
+  color: var(--red-bright);
+  font-size: var(--size-head);
+  line-height: 1;
+}
+
+.reader__finale button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid currentColor;
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.reader__finale button:hover {
+  background: var(--paper);
+  color: var(--night);
+}
+
+@media print {
+  .reader__finale button {
+    display: none;
+  }
+}

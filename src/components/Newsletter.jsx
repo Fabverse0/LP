@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { copyText } from "../content/clipboard.js";
+import { storyComplete } from "../content/chapters.js";
 import { validateEmail } from "../content/email.js";
 import "./Newsletter.css";
 
@@ -147,7 +148,9 @@ export default function Newsletter() {
         </h2>
 
         <div className="newsletter__body">
-          <p className="newsletter__lead">Bab baru terbit saat bulan purnama. Satu surat, tanpa bising.</p>
+          <p className="newsletter__lead">{storyComplete()
+              ? "Kalau ada cerita baru, kamu dapat satu surat, tanpa bising."
+              : "Bab baru terbit saat bulan purnama. Satu surat, tanpa bising."}</p>
 
           {subscription ? (
             <div

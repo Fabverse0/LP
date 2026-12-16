@@ -10,9 +10,10 @@ import {
   readLastChapterId,
   readScroll,
   resetReading,
+  storyComplete,
   readingMinutes,
 } from "../content/chapters.js";
-import { chapterStatus, readingSummary } from "../content/progress.js";
+import { chapterStatus, progressLine, readingSummary } from "../content/progress.js";
 import { spelledCount } from "../content/numbers.js";
 import "./ChapterIndex.css";
 
@@ -128,12 +129,11 @@ export default function ChapterIndex({ onOpen, readerOpen = false }) {
           <div className="chapter-index__aside">
             <p className="chapter-index__lead" data-reveal>
               Satu jalan, dibagi menjadi bab-bab pendek. {openCount} sudah
-              terbuka. Sisanya masih di perjalanan.
+              terbuka. {storyComplete() ? "Ceritanya sudah tamat." : "Sisanya masih di perjalanan."}
             </p>
             {done > 0 && (
               <p className="chapter-index__progress">
-                {done} dari {total} bab selesai
-                {done < total && ` · sekitar ${minutesLeft} menit lagi`}
+                {progressLine({ done, total, minutesLeft })}
               </p>
             )}
             {lastChapter && (

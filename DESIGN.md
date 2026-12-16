@@ -41,6 +41,11 @@ Dial: ENERGY 3 / RHYTHM 3 / MOTION 3.
 - Semua gerak berhenti saat `prefers-reduced-motion: reduce`.
 - Tanpa em dash di teks yang tampil.
 
+## Akhir cerita
+
+Bab terakhir ditutup dengan tanda 完 dan ajakan membaca ulang, bukan janji lanjutan. Kalimat
+yang bergantung pada ada tidaknya bab berikutnya bertanya ke `storyComplete()`, tidak ditulis mati.
+
 ## Cerita dan dunia
 
 Daftar tokoh dan kata per bab dihitung dari teks bab, bukan ditulis tangan. Tiap entri hanya

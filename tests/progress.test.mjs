@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { availableChapters, readingMinutes } from "../src/content/chapters.js";
-import { readingSummary, remainingMinutes, chapterStatus } from "../src/content/progress.js";
+import { readingSummary, remainingMinutes, chapterStatus, progressLine } from "../src/content/progress.js";
 
 test("summarizes available chapter progress", () => {
   const summary = readingSummary([]);
@@ -65,4 +65,9 @@ test("chapter status names soon, finished and newest chapters", () => {
   assert.equal(chapterStatus(list[0], [], list), "");
   assert.equal(chapterStatus(list[1], [], list), "Baru");
   assert.equal(chapterStatus(list[1], ["b"], list), "Selesai");
+});
+
+test("progress line changes once everything is read", () => {
+  assert.equal(progressLine({ done: 1, total: 5, minutesLeft: 9 }), "1 dari 5 bab selesai · sekitar 9 menit lagi");
+  assert.equal(progressLine({ done: 5, total: 5, minutesLeft: 0 }), "Semua 5 bab selesai dibaca");
 });

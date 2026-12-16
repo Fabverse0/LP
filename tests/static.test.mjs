@@ -21,3 +21,12 @@ test("app shortcuts in the manifest point at open chapters", () => {
     assert.equal(getChapter(id)?.status, "available", shortcut.url);
   }
 });
+
+test("structured data lists every open chapter in order", () => {
+  const json = read("index.html").match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+  const parts = JSON.parse(json).hasPart;
+  assert.deepEqual(
+    parts.map((part) => [part.position, part.name]),
+    availableChapters.map((chapter) => [chapter.number, chapter.title]),
+  );
+});
