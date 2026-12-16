@@ -28,6 +28,7 @@ import {
   getChapter,
   readingMinutes,
   readLastChapterId,
+  storyComplete,
 } from "./content/chapters.js";
 
 const hours = [
@@ -379,7 +380,9 @@ function App() {
           </div>
           <p className="hero__meta">
             <span>
-              {availableChapters.length} dari {chapters.length} bab terbuka
+              {storyComplete()
+                ? `Tamat dalam ${chapters.length} bab`
+                : `${availableChapters.length} dari ${chapters.length} bab terbuka`}
             </span>
             <span>{totalMinutes} menit baca</span>
           </p>
