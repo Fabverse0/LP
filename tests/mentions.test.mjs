@@ -25,7 +25,7 @@ test("characters appear where the story names them", () => {
   assert.ok(ids("sungai-yang-sama").includes("perempuan"));
 });
 
-test("only the oath is never named in the story", () => {
+test("every character and word turns up somewhere in the story", () => {
   const silent = [...characters, ...glossary].filter((entry) => chaptersMentioning(entry).length === 0);
-  assert.deepEqual(silent.map((entry) => entry.id), ["sumpah"]);
+  assert.deepEqual(silent, []);
 });
