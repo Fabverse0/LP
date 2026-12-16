@@ -68,7 +68,7 @@ const scenes = [
     id: "celah",
     title: "Celah gunung",
     chapter: 5,
-    line: "Jalan yang ditinggalkan kemarin masih menunggu jawabannya.",
+    line: "Dua orang yang pernah berjaga bersama mengembalikan perintah ke puncaknya.",
     tone: "ember",
     image: {
       src: "/images/kage-landscape-4k.webp",
