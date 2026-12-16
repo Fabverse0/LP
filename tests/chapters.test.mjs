@@ -5,6 +5,7 @@ import {
   chapters,
   getChapter,
   readingMinutes,
+  storyComplete,
 } from "../src/content/chapters.js";
 
 test("chapter ids are unique and numbered in order", () => {
@@ -43,4 +44,9 @@ test("getChapter finds by id and returns nothing for unknown ids", () => {
 test("readingMinutes is at least one minute", () => {
   for (const chapter of chapters) assert.ok(readingMinutes(chapter) >= 1);
   assert.equal(readingMinutes({ title: "a", intro: "b", paragraphs: [] }), 1);
+});
+
+test("the story is complete only when nothing is left to publish", () => {
+  assert.equal(storyComplete([{ status: "available" }]), true);
+  assert.equal(storyComplete([{ status: "available" }, { status: "soon" }]), false);
 });
