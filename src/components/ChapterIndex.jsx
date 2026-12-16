@@ -13,7 +13,7 @@ import {
   storyComplete,
   readingMinutes,
 } from "../content/chapters.js";
-import { chapterStatus, readingSummary } from "../content/progress.js";
+import { chapterStatus, progressLine, readingSummary } from "../content/progress.js";
 import { spelledCount } from "../content/numbers.js";
 import "./ChapterIndex.css";
 
@@ -133,8 +133,7 @@ export default function ChapterIndex({ onOpen, readerOpen = false }) {
             </p>
             {done > 0 && (
               <p className="chapter-index__progress">
-                {done} dari {total} bab selesai
-                {done < total && ` · sekitar ${minutesLeft} menit lagi`}
+                {progressLine({ done, total, minutesLeft })}
               </p>
             )}
             {lastChapter && (
