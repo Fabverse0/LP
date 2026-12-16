@@ -80,6 +80,11 @@ export const chapters = [
 
 export const availableChapters = chapters.filter((chapter) => chapter.status === "available");
 
+/** True once no chapter is still waiting to be published. */
+export function storyComplete(list = chapters) {
+  return list.every((chapter) => chapter.status === "available");
+}
+
 export function getChapter(id) {
   return chapters.find((chapter) => chapter.id === id);
 }
