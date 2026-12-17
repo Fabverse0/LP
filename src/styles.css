@@ -1560,6 +1560,10 @@ p {
   .ember-field {
     display: none;
   }
+
+  .scroll-progress__bar {
+    background: Highlight;
+  }
 }
 
 @media (prefers-contrast: more) {
