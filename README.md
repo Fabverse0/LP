@@ -52,7 +52,7 @@ istilah glosarium menunjukkan bab tempat mereka muncul.
 `?` tampilkan daftar pintasan.
 
 Lompat antarbagian: `H` awal, `K` kisah, `B` daftar bab, `T` tokoh, `D` dunia, `S` papan cerita, `P` perjalanan, `G` galeri, `N` Kabari aku.
-`/` membuka pencarian glosarium. Di pembaca bab: `-` dan `+` mengubah ukuran teks, `T` mengganti tema baca, `I` membuka daftar isi.
+`M` menyalakan atau mematikan suara angin. `/` membuka pencarian glosarium. Di pembaca bab: `-` dan `+` mengubah ukuran teks, `T` mengganti tema baca, `I` membuka daftar isi.
 Pintasan tidak aktif saat dialog terbuka atau saat mengetik di kolom isian.
 
 ## Tautan ke bab
@@ -67,6 +67,7 @@ Arah desain dan alasannya ada di [DESIGN.md](DESIGN.md).
 ## Membaca dan mencari
 
 - **Daftar isi** di bawah judul bab melompat ke bab mana pun dan menandai yang sudah selesai; `Esc` menutupnya tanpa menutup pembaca.
+- Mode warna paksa (kontras tinggi Windows) dan `prefers-contrast: more` didukung: pilihan terpilih memakai warna sorot sistem dan bilah progres tetap terlihat.
 - Pembaca bab punya tema **Gelap** dan **Kertas**; pilihannya tersimpan di perangkat.
 - Sudut bawah pembaca menunjukkan perkiraan menit tersisa berdasarkan posisi gulir.
 - Glosarium bisa dicari. Tanda diakritik diabaikan ("ronin" menemukan "rōnin"),
