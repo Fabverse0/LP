@@ -240,6 +240,23 @@ export default function AmbientSound() {
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
 
+  // "M" toggles the wind, unless the reader or help dialog is open or text is being typed.
+  const latestToggle = useRef(toggle);
+  latestToggle.current = toggle;
+
+  useEffect(() => {
+    function onKeyDown(event) {
+      if (event.key.toLowerCase() !== "m" || event.repeat) return;
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.isContentEditable || target.closest("input, textarea, select"))) return;
+      if (document.querySelector("dialog[open]")) return;
+      latestToggle.current();
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
+
   useEffect(() => () => {
     const current = audio.current;
     if (!current) return;
@@ -257,7 +274,8 @@ export default function AmbientSound() {
       className={`ambient-sound${playing ? " ambient-sound--on" : ""}`}
       aria-pressed={playing}
       aria-label="Suara angin"
-      title={playing ? "Matikan suara" : "Nyalakan suara angin"}
+      aria-keyshortcuts="M"
+      title={playing ? "Matikan suara (M)" : "Nyalakan suara angin (M)"}
       onClick={toggle}
     >
       <Equalizer />

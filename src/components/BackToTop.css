@@ -77,3 +77,18 @@
     transition: none;
   }
 }
+
+@media (forced-colors: active) {
+  .back-to-top__track {
+    stroke: GrayText;
+  }
+
+  .back-to-top__ring,
+  .back-to-top:hover .back-to-top__ring {
+    stroke: Highlight;
+  }
+
+  .back-to-top__arrow {
+    stroke: ButtonText;
+  }
+}

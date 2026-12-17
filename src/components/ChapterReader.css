@@ -689,3 +689,13 @@ button.reader__turn:hover {
     display: none;
   }
 }
+
+@media (forced-colors: active) {
+  .reader__progress-fill {
+    background: Highlight;
+  }
+
+  .reader__remaining {
+    border: 2px solid CanvasText;
+  }
+}

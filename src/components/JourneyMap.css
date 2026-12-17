@@ -256,3 +256,23 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+@media (forced-colors: active) {
+  .journey__route {
+    stroke: Highlight;
+  }
+
+  .journey__route-ghost {
+    stroke: GrayText;
+  }
+
+  .journey__dot {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .journey__num,
+  .journey__label {
+    fill: CanvasText;
+  }
+}

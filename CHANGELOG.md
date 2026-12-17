@@ -1,5 +1,11 @@
 # Catatan perubahan
 
+## Putaran 23
+
+- `M` menyalakan dan mematikan suara angin; tercantum di daftar pintasan dan di tooltip tombolnya.
+- Mode warna paksa: pilihan terpilih, bilah progres, cincin kembali ke atas, dan peta perjalanan kini terlihat.
+- `prefers-contrast: more` memberi tepi tegas pada pemilih.
+
 ## Putaran 22
 
 - Bab 5 "Celah gunung" terbit: ceritanya tamat.
