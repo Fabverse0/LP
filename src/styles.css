@@ -1545,6 +1545,16 @@ p {
     outline-color: Highlight;
   }
 
+  /* A chosen option is told apart by fill elsewhere; here it takes the system highlight. */
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  [aria-current="true"],
+  .is-active {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
   .hero__kanji,
   .film-grain,
   .ember-field {
