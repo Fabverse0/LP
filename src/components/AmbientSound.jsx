@@ -275,7 +275,7 @@ export default function AmbientSound() {
       aria-pressed={playing}
       aria-label="Suara angin"
       aria-keyshortcuts="M"
-      title={playing ? "Matikan suara" : "Nyalakan suara angin"}
+      title={playing ? "Matikan suara (M)" : "Nyalakan suara angin (M)"}
       onClick={toggle}
     >
       <Equalizer />
