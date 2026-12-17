@@ -274,6 +274,7 @@ export default function AmbientSound() {
       className={`ambient-sound${playing ? " ambient-sound--on" : ""}`}
       aria-pressed={playing}
       aria-label="Suara angin"
+      aria-keyshortcuts="M"
       title={playing ? "Matikan suara" : "Nyalakan suara angin"}
       onClick={toggle}
     >
