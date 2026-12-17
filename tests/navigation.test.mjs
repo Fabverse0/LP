@@ -9,7 +9,7 @@ test("jump keys are single lowercase letters and never repeat", () => {
 });
 
 test("jump keys leave the reading and atmosphere keys alone", () => {
-  for (const reserved of ["r", "1", "2", "3", "?"]) assert.equal(jumpKeys[reserved], undefined);
+  for (const reserved of ["r", "1", "2", "3", "?", "m"]) assert.equal(jumpKeys[reserved], undefined);
 });
 
 test("the help dialog lists every jump key", () => {
@@ -34,4 +34,18 @@ test("the help dialog lists each shortcut once, with a label", () => {
   const entries = shortcuts.map((shortcut) => `${shortcut.keys.join("+")}:${shortcut.label}`);
   assert.equal(new Set(entries).size, entries.length);
   for (const shortcut of shortcuts) assert.ok(shortcut.label && shortcut.keys.length > 0);
+});
+
+test("the sound key is listed for the help dialog", () => {
+  const entry = shortcuts.find((shortcut) => shortcut.keys.includes("M"));
+  assert.ok(entry, "no entry for M");
+  assert.match(entry.label, /suara/i);
+});
+
+test("the sound button names the same key the help dialog lists", async () => {
+  const { readFileSync } = await import("node:fs");
+  const source = readFileSync(new URL("../src/components/AmbientSound.jsx", import.meta.url), "utf8");
+  const key = shortcuts.find((shortcut) => /suara/i.test(shortcut.label)).keys[0];
+  assert.ok(source.includes(`aria-keyshortcuts="${key}"`));
+  assert.ok(source.includes(`(${key})`));
 });
