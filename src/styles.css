@@ -1580,3 +1580,11 @@ p {
     text-shadow: 0 1px 3px rgb(5 10 15 / 85%);
   }
 }
+
+@media (prefers-contrast: more) {
+  .characters__tab,
+  .reader__theme,
+  .gallery-lightbox__pick {
+    border: 2px solid currentColor;
+  }
+}
