@@ -41,6 +41,13 @@ Dial: ENERGY 3 / RHYTHM 3 / MOTION 3.
 - Semua gerak berhenti saat `prefers-reduced-motion: reduce`.
 - Tanpa em dash di teks yang tampil.
 
+## Mode warna paksa
+
+Warna latar diganti sistem, jadi keadaan terpilih tidak boleh hanya berupa isian. Satu aturan di
+`styles.css` memberi `Highlight` pada semua penanda keadaan (`aria-pressed`, `aria-selected`,
+`aria-current`, `.is-active`). Bilah dan garis SVG memakai warna sistem di berkas komponennya. Satu tes
+menjaga daftar penanda itu tetap lengkap.
+
 ## Akhir cerita
 
 Bab terakhir ditutup dengan tanda 完 dan ajakan membaca ulang, bukan janji lanjutan. Kalimat
